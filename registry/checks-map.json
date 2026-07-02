@@ -1,0 +1,1677 @@
+{
+  "description": "Per-criterion evaluation plan. Hand-maintained; update when fetch-sources.js reports upstream changes. method: 'partial' = axe-core catches some failures but a clean result is not a pass (automated findings + judgment pass); 'judgment' = manual procedure only; 'obsolete' = removed from WCAG 2.2, always not-applicable. procedureRefs list the governing procedure in priority order: approved ACT rules first (see act-rules.json), then proposed ACT rules, else a house procedure defined inline (applicability + expectation, ACT Rules Format style, non-W3C). evidence names files in the run's evidence/ bundle.",
+  "wcagVersion": "2.2",
+  "axeCoreVersion": "4.12.1",
+  "judgmentGroups": [
+    "content",
+    "structure",
+    "keyboard",
+    "forms",
+    "visual",
+    "media",
+    "behavior"
+  ],
+  "evidenceFiles": [
+    "axe.json",
+    "dom.html",
+    "screenshot-desktop.png",
+    "screenshot-full.png",
+    "screenshot-320w.png",
+    "screenshot-zoom200.png",
+    "screenshot-textspacing.png",
+    "tab-order.json",
+    "page-meta.json"
+  ],
+  "criteria": {
+    "1.1.1": {
+      "handle": "Non-text Content",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "content",
+      "axeRules": [
+        "aria-meter-name",
+        "aria-progressbar-name",
+        "image-alt",
+        "input-image-alt",
+        "object-alt",
+        "role-img-alt",
+        "svg-img-alt"
+      ],
+      "procedureRefs": [
+        "act:23a2a8",
+        "act:46ca7f",
+        "act:59796f",
+        "act:7d6734",
+        "act:8fc3b6",
+        "act:c487ae",
+        "act:qt1vmo"
+      ],
+      "evidence": [
+        "axe.json",
+        "dom.html",
+        "screenshot-full.png"
+      ],
+      "hint": "Axe finds missing text alternatives. Judgment: for every img/svg/canvas/object/icon in the DOM, check the accessible name actually describes the content or function (not filename, not 'image'); decorative images should be marked so AT skips them. Compare screenshots against alt text to catch wrong or useless descriptions."
+    },
+    "1.2.1": {
+      "handle": "Audio-only and Video-only (Prerecorded)",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "media",
+      "axeRules": [
+        "audio-caption"
+      ],
+      "procedureRefs": [
+        "act:e7aa44",
+        "act:f51b46",
+        "act:c3232f",
+        "act:ee13b5"
+      ],
+      "evidence": [
+        "dom.html",
+        "screenshot-full.png"
+      ],
+      "hint": "Applicable only if the page has prerecorded audio-only or video-only content (audio/video elements, embedded players). Audio-only needs a text transcript; video-only needs a transcript or audio description. No such media → not-applicable."
+    },
+    "1.2.2": {
+      "handle": "Captions (Prerecorded)",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "media",
+      "axeRules": [
+        "video-caption"
+      ],
+      "procedureRefs": [
+        "act:eac66b"
+      ],
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Applicable only if prerecorded video with audio exists. Check for captions (track element kind=captions, player caption support, or open captions). No video with audio → not-applicable."
+    },
+    "1.2.3": {
+      "handle": "Audio Description or Media Alternative (Prerecorded)",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "media",
+      "axeRules": [],
+      "procedureRefs": [
+        "act:c5a4ea"
+      ],
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Applicable only if prerecorded video with audio exists. Check for an audio description track or a full text media alternative linked near the video."
+    },
+    "1.2.4": {
+      "handle": "Captions (Live)",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "media",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:captions-live"
+      ],
+      "house": {
+        "applicability": "Pages containing live (streaming) audio content in synchronized media.",
+        "expectation": "Live audio content has real-time captions."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Live streams are rare on static pages; usually not-applicable. If a live player is embedded, verify caption support; if liveness cannot be determined from a static capture, verdict needs-review."
+    },
+    "1.2.5": {
+      "handle": "Audio Description (Prerecorded)",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "media",
+      "axeRules": [],
+      "procedureRefs": [
+        "act:1ec09b",
+        "act:c5a4ea"
+      ],
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Applicable only if prerecorded video with audio exists. Unlike 1.2.3, a text alternative is not sufficient here — audio description is required."
+    },
+    "1.2.6": {
+      "handle": "Sign Language (Prerecorded)",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "media",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:sign-language-prerecorded"
+      ],
+      "house": {
+        "applicability": "Pages containing prerecorded audio content in synchronized media.",
+        "expectation": "Sign language interpretation is provided for the audio content."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Applicable only if prerecorded video with audio exists; look for a sign-language version or in-video interpreter."
+    },
+    "1.2.7": {
+      "handle": "Extended Audio Description (Prerecorded)",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "media",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:extended-audio-description"
+      ],
+      "house": {
+        "applicability": "Prerecorded video where pauses in foreground audio are insufficient for audio description to convey the video's sense.",
+        "expectation": "Extended audio description is provided."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Applicable only for video content; typically needs-review unless clearly not-applicable (no video)."
+    },
+    "1.2.8": {
+      "handle": "Media Alternative (Prerecorded)",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "media",
+      "axeRules": [],
+      "procedureRefs": [
+        "act:1a02b0",
+        "act:c5a4ea"
+      ],
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Applicable only if prerecorded synchronized media or video-only content exists; requires a full text alternative (screenplay-style transcript)."
+    },
+    "1.2.9": {
+      "handle": "Audio-only (Live)",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "media",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:audio-only-live"
+      ],
+      "house": {
+        "applicability": "Pages containing live audio-only content.",
+        "expectation": "A text alternative giving equivalent information (e.g., live captions or a prepared script) is provided."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Rare; usually not-applicable on static pages."
+    },
+    "1.3.1": {
+      "handle": "Info and Relationships",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "structure",
+      "axeRules": [
+        "aria-hidden-body",
+        "aria-required-children",
+        "aria-required-parent",
+        "definition-list",
+        "dlitem",
+        "list",
+        "listitem",
+        "p-as-heading",
+        "table-fake-caption",
+        "td-has-header",
+        "td-headers-attr",
+        "th-has-data-cells"
+      ],
+      "procedureRefs": [
+        "act:4e8ab6",
+        "act:5f99a7",
+        "act:674b10",
+        "act:6a7281",
+        "act:a25f45",
+        "act:e086e5",
+        "house:visual-structure-programmatic"
+      ],
+      "evidence": [
+        "axe.json",
+        "dom.html",
+        "screenshot-full.png",
+        "page-meta.json"
+      ],
+      "hint": "Axe finds structural markup errors. Judgment: compare visual structure (screenshots) against markup — do things that look like headings use heading elements, do visual lists use list markup, are data tables real tables with headers, do form groupings use fieldset/legend or ARIA equivalents? Visually-conveyed relationships must exist programmatically.",
+      "house": {
+        "applicability": "Content whose visual presentation conveys structure or relationships (headings, lists, tables, groupings) beyond what ACT rules cover.",
+        "expectation": "Structure and relationships conveyed visually are programmatically determinable: visually-styled headings use heading markup, visual groups have programmatic grouping."
+      }
+    },
+    "1.3.2": {
+      "handle": "Meaningful Sequence",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "structure",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:meaningful-sequence"
+      ],
+      "house": {
+        "applicability": "Pages where the order of content affects its meaning.",
+        "expectation": "The DOM order produces the same meaning as the visual presentation; reading the page linearly (as AT does) does not scramble the message."
+      },
+      "evidence": [
+        "dom.html",
+        "screenshot-full.png"
+      ],
+      "hint": "Read the DOM top-to-bottom and compare with the rendered page. Watch for CSS-repositioned content (order, float, absolute positioning) that reads out of sequence."
+    },
+    "1.3.3": {
+      "handle": "Sensory Characteristics",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "content",
+      "axeRules": [],
+      "procedureRefs": [
+        "act:9bd38c"
+      ],
+      "evidence": [
+        "dom.html",
+        "screenshot-full.png"
+      ],
+      "hint": "Search page text for instructions that rely solely on shape, color, size, position, or sound ('click the round button', 'see the box on the right'). Instructions must also work without those cues."
+    },
+    "1.3.4": {
+      "handle": "Orientation",
+      "level": "AA",
+      "method": "partial",
+      "judgmentGroup": "visual",
+      "axeRules": [
+        "css-orientation-lock"
+      ],
+      "procedureRefs": [
+        "act:b33eff"
+      ],
+      "evidence": [
+        "axe.json",
+        "page-meta.json"
+      ],
+      "hint": "Check CSS/JS does not lock display to one orientation (orientation media queries hiding content, screen.orientation.lock calls). Static pages without such code pass."
+    },
+    "1.3.5": {
+      "handle": "Identify Input Purpose",
+      "level": "AA",
+      "method": "partial",
+      "judgmentGroup": "forms",
+      "axeRules": [
+        "autocomplete-valid"
+      ],
+      "procedureRefs": [
+        "act:73f2c2"
+      ],
+      "evidence": [
+        "axe.json",
+        "dom.html"
+      ],
+      "hint": "Applicable only if the page collects user information (name, email, address, phone, etc.). Those inputs need correct autocomplete tokens. Axe validates token syntax; judgment confirms fields collecting personal data carry the appropriate token at all. No such fields → not-applicable."
+    },
+    "1.3.6": {
+      "handle": "Identify Purpose",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "structure",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:identify-purpose"
+      ],
+      "house": {
+        "applicability": "Pages implemented with markup languages, regarding user interface components, icons, and regions.",
+        "expectation": "The purpose of UI components, icons, and regions can be programmatically determined (landmarks/regions labeled, icons named, links/buttons with clear accessible names)."
+      },
+      "evidence": [
+        "dom.html",
+        "page-meta.json"
+      ],
+      "hint": "Check landmark coverage and labeling, icon accessible names, and consistent programmatic identification of common regions (nav, search, banner)."
+    },
+    "1.4.1": {
+      "handle": "Use of Color",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "visual",
+      "axeRules": [
+        "link-in-text-block"
+      ],
+      "procedureRefs": [
+        "house:use-of-color"
+      ],
+      "house": {
+        "applicability": "Pages where color distinguishes information: links in prose, required-field markers, chart series, status indicators, error highlighting.",
+        "expectation": "Every distinction conveyed by color is also conveyed another way (underline, icon, text label, pattern)."
+      },
+      "evidence": [
+        "screenshot-full.png",
+        "dom.html",
+        "axe.json"
+      ],
+      "hint": "Scan the screenshots for color-only signals: undecorated links distinguishable only by hue, form errors shown only in red, legend-only chart encoding. Axe's link-in-text-block covers prose links; the rest is visual judgment."
+    },
+    "1.4.2": {
+      "handle": "Audio Control",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "media",
+      "axeRules": [
+        "no-autoplay-audio"
+      ],
+      "procedureRefs": [
+        "act:80f0bf"
+      ],
+      "evidence": [
+        "axe.json",
+        "dom.html"
+      ],
+      "hint": "Applicable only if audio plays automatically for more than 3 seconds. Check autoplay attributes and audio-starting scripts; a pause/stop/volume control must be available. No autoplaying audio → not-applicable (the common case)."
+    },
+    "1.4.3": {
+      "handle": "Contrast (Minimum)",
+      "level": "AA",
+      "method": "partial",
+      "judgmentGroup": "visual",
+      "axeRules": [
+        "color-contrast"
+      ],
+      "procedureRefs": [
+        "act:afw4f7",
+        "act:09o5cg"
+      ],
+      "evidence": [
+        "axe.json",
+        "screenshot-full.png"
+      ],
+      "hint": "Axe measures flat text/background pairs reliably. Judgment covers axe's 'incomplete' results only: text over images or gradients, text in canvas/SVG. Estimate contrast from the screenshot; verdict needs-review when a precise ratio can't be read."
+    },
+    "1.4.4": {
+      "handle": "Resize Text",
+      "level": "AA",
+      "method": "partial",
+      "judgmentGroup": "visual",
+      "axeRules": [
+        "meta-viewport"
+      ],
+      "procedureRefs": [
+        "act:b4f0c3",
+        "act:59br37"
+      ],
+      "evidence": [
+        "axe.json",
+        "screenshot-zoom200.png",
+        "screenshot-desktop.png"
+      ],
+      "hint": "Axe catches viewport meta blocking zoom. Judgment: compare the 200% zoom screenshot against the desktop one — all text should be readable with no loss of content or function (no clipped or overlapping text)."
+    },
+    "1.4.5": {
+      "handle": "Images of Text",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "content",
+      "axeRules": [],
+      "procedureRefs": [
+        "act:0va7u6"
+      ],
+      "evidence": [
+        "screenshot-full.png",
+        "dom.html"
+      ],
+      "hint": "Scan screenshots for text rendered inside raster images (banners, buttons, infographic labels). Logos are exempt. Real text styled with CSS passes; images of text fail unless essential."
+    },
+    "1.4.6": {
+      "handle": "Contrast (Enhanced)",
+      "level": "AAA",
+      "method": "partial",
+      "judgmentGroup": "visual",
+      "axeRules": [
+        "color-contrast-enhanced"
+      ],
+      "procedureRefs": [
+        "act:09o5cg",
+        "act:afw4f7"
+      ],
+      "evidence": [
+        "axe.json",
+        "screenshot-full.png"
+      ],
+      "hint": "Same procedure as 1.4.3 at the stricter 7:1 (4.5:1 large text) thresholds, using axe's enhanced rule."
+    },
+    "1.4.7": {
+      "handle": "Low or No Background Audio",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "media",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:low-background-audio"
+      ],
+      "house": {
+        "applicability": "Prerecorded audio-only content containing primarily speech in the foreground.",
+        "expectation": "No background sounds, or background at least 20 dB below the speech, or background can be turned off."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Applicable only to speech audio content; cannot be measured from a static capture — if applicable, verdict needs-review."
+    },
+    "1.4.8": {
+      "handle": "Visual Presentation",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "visual",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:visual-presentation"
+      ],
+      "house": {
+        "applicability": "Blocks of text (prose paragraphs).",
+        "expectation": "A mechanism exists so users can get: selectable fore/background colors, lines no wider than 80 characters, unjustified text, adequate line and paragraph spacing, and 200% resize without horizontal scrolling."
+      },
+      "evidence": [
+        "screenshot-desktop.png",
+        "screenshot-zoom200.png",
+        "dom.html"
+      ],
+      "hint": "Check measure (line length), justification, and line-height on prose blocks; user-adjustable colors usually require an explicit mechanism — most sites fail or rely on browser features."
+    },
+    "1.4.9": {
+      "handle": "Images of Text (No Exception)",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "content",
+      "axeRules": [],
+      "procedureRefs": [
+        "act:0va7u6"
+      ],
+      "evidence": [
+        "screenshot-full.png",
+        "dom.html"
+      ],
+      "hint": "Same scan as 1.4.5 but with no 'essential' exception beyond pure decoration and logos."
+    },
+    "1.4.10": {
+      "handle": "Reflow",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "visual",
+      "axeRules": [],
+      "procedureRefs": [
+        "act:b4f0c3",
+        "house:reflow-320"
+      ],
+      "evidence": [
+        "screenshot-320w.png",
+        "page-meta.json"
+      ],
+      "hint": "Inspect the 320px-wide screenshot: content must reflow into one column with no two-dimensional scrolling and no lost content or function. Data tables, maps, and diagrams are exempt where 2D layout is essential.",
+      "house": {
+        "applicability": "Page content viewed at 320 CSS pixels width.",
+        "expectation": "Content reflows to a single column without two-dimensional scrolling or loss of content or functionality, except parts requiring two-dimensional layout."
+      }
+    },
+    "1.4.11": {
+      "handle": "Non-text Contrast",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "visual",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:non-text-contrast"
+      ],
+      "house": {
+        "applicability": "Visual information required to identify UI components and their states, and parts of graphics required to understand content.",
+        "expectation": "Component boundaries/states and meaningful graphic parts have at least 3:1 contrast against adjacent colors."
+      },
+      "evidence": [
+        "screenshot-full.png",
+        "tab-order.json"
+      ],
+      "hint": "Check form control borders, button boundaries, focus indicators, toggle states, and chart elements in the screenshots for the 3:1 ratio; verdict needs-review where the ratio can't be read precisely."
+    },
+    "1.4.12": {
+      "handle": "Text Spacing",
+      "level": "AA",
+      "method": "partial",
+      "judgmentGroup": "visual",
+      "axeRules": [
+        "avoid-inline-spacing"
+      ],
+      "procedureRefs": [
+        "act:24afc2",
+        "act:78fd32",
+        "act:9e45ec"
+      ],
+      "evidence": [
+        "axe.json",
+        "screenshot-textspacing.png",
+        "screenshot-desktop.png"
+      ],
+      "hint": "Axe catches !important inline spacing that blocks overrides. Judgment: compare the text-spacing screenshot (line-height 1.5, paragraph 2em, letter 0.12em, word 0.16em applied) against the default — no clipped, overlapping, or lost text."
+    },
+    "1.4.13": {
+      "handle": "Content on Hover or Focus",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "visual",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:content-on-hover-or-focus"
+      ],
+      "house": {
+        "applicability": "Content that appears on pointer hover or keyboard focus (tooltips, dropdown menus, popovers).",
+        "expectation": "The revealed content is dismissible (Esc), hoverable (pointer can move onto it), and persistent (stays until dismissed or invalid)."
+      },
+      "evidence": [
+        "dom.html",
+        "tab-order.json"
+      ],
+      "hint": "Identify hover/focus-triggered content in the DOM (title attributes are usually fine; custom tooltips and menus need the three behaviors). Static capture can't fully test behavior — verdict needs-review when custom hover content exists."
+    },
+    "2.1.1": {
+      "handle": "Keyboard",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "keyboard",
+      "axeRules": [
+        "frame-focusable-content",
+        "scrollable-region-focusable",
+        "server-side-image-map"
+      ],
+      "procedureRefs": [
+        "act:0ssw9k",
+        "act:akn7bn",
+        "house:keyboard-operable"
+      ],
+      "evidence": [
+        "axe.json",
+        "tab-order.json",
+        "dom.html"
+      ],
+      "hint": "Cross-check the tab-order trace against interactive elements in the DOM: everything clickable must be reachable and operable by keyboard. Watch for click handlers on divs/spans without tabindex and keyboard handlers.",
+      "house": {
+        "applicability": "All functionality of the page (links, controls, widgets).",
+        "expectation": "Every function is operable through a keyboard interface: reachable in tab order, retains focus, and activatable with Enter/Space."
+      }
+    },
+    "2.1.2": {
+      "handle": "No Keyboard Trap",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "keyboard",
+      "axeRules": [],
+      "procedureRefs": [
+        "act:80af7b"
+      ],
+      "evidence": [
+        "tab-order.json"
+      ],
+      "hint": "The tab-order trace should cycle through the whole page and return to the start. A trace that stalls on one element or never escapes a widget indicates a trap."
+    },
+    "2.1.3": {
+      "handle": "Keyboard (No Exception)",
+      "level": "AAA",
+      "method": "partial",
+      "judgmentGroup": "keyboard",
+      "axeRules": [
+        "scrollable-region-focusable"
+      ],
+      "procedureRefs": [
+        "act:0ssw9k",
+        "act:akn7bn",
+        "house:keyboard-operable"
+      ],
+      "evidence": [
+        "tab-order.json",
+        "dom.html"
+      ],
+      "hint": "Same as 2.1.1 with no exception for functions requiring path-dependent input (e.g., freehand drawing must still be keyboard-operable).",
+      "house": {
+        "applicability": "All functionality of the page (links, controls, widgets).",
+        "expectation": "Every function is operable through a keyboard interface: reachable in tab order, retains focus, and activatable with Enter/Space."
+      }
+    },
+    "2.1.4": {
+      "handle": "Character Key Shortcuts",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "keyboard",
+      "axeRules": [],
+      "procedureRefs": [
+        "act:ffbc54"
+      ],
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Applicable only if single-character keyboard shortcuts exist (keydown/keypress handlers on document). If present, they must be remappable, disableable, or active only on focus. No such shortcuts → not-applicable."
+    },
+    "2.2.1": {
+      "handle": "Timing Adjustable",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "behavior",
+      "axeRules": [
+        "meta-refresh"
+      ],
+      "procedureRefs": [
+        "act:bc659a",
+        "act:bisz58"
+      ],
+      "evidence": [
+        "axe.json",
+        "dom.html"
+      ],
+      "hint": "Axe catches meta refresh. Judgment: look for other time limits — session timeouts, auto-advancing carousels, countdowns. Each needs turn-off/adjust/extend options. No time limits → pass."
+    },
+    "2.2.2": {
+      "handle": "Pause, Stop, Hide",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "behavior",
+      "axeRules": [
+        "blink",
+        "marquee"
+      ],
+      "procedureRefs": [
+        "act:efbfc7"
+      ],
+      "evidence": [
+        "axe.json",
+        "dom.html",
+        "screenshot-full.png"
+      ],
+      "hint": "Applicable if anything moves, blinks, scrolls (>5s) or auto-updates: carousels, tickers, animated backgrounds. Each needs a pause/stop/hide control. Check for CSS animations with long/infinite duration and JS-driven movement."
+    },
+    "2.2.3": {
+      "handle": "No Timing",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "behavior",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:no-timing"
+      ],
+      "house": {
+        "applicability": "All functionality on the page.",
+        "expectation": "Timing is not an essential part of any activity, except non-interactive synchronized media and real-time events."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Any time limit found under 2.2.1 fails this AAA criterion outright (no adjustment escape)."
+    },
+    "2.2.4": {
+      "handle": "Interruptions",
+      "level": "AAA",
+      "method": "partial",
+      "judgmentGroup": "behavior",
+      "axeRules": [
+        "meta-refresh-no-exceptions"
+      ],
+      "procedureRefs": [
+        "act:bc659a",
+        "act:bisz58"
+      ],
+      "evidence": [
+        "axe.json",
+        "dom.html"
+      ],
+      "hint": "Interruptions (auto-updates, popups, refreshes) must be postponable or suppressible except emergencies. Check for auto-appearing modals and notification banners."
+    },
+    "2.2.5": {
+      "handle": "Re-authenticating",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "behavior",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:re-authenticating"
+      ],
+      "house": {
+        "applicability": "Pages with authenticated sessions that can expire.",
+        "expectation": "After re-authentication the user can continue without data loss."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Not testable on public static pages → not-applicable for phase-1 single public pages unless a login/session is visible."
+    },
+    "2.2.6": {
+      "handle": "Timeouts",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "behavior",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:timeouts"
+      ],
+      "house": {
+        "applicability": "Pages using timeouts that could cause data loss.",
+        "expectation": "Users are warned of the timeout duration before starting."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Usually not-applicable on public static pages; if forms with sessions exist, verdict needs-review."
+    },
+    "2.3.1": {
+      "handle": "Three Flashes or Below Threshold",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "behavior",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:three-flashes-threshold"
+      ],
+      "house": {
+        "applicability": "Pages with flashing content (video, animation, GIFs).",
+        "expectation": "Nothing flashes more than three times per second, or flashes stay below the general flash and red flash thresholds."
+      },
+      "evidence": [
+        "screenshot-full.png",
+        "dom.html"
+      ],
+      "hint": "Look for animated GIFs, videos, and rapid CSS/JS animations. No flashing content → pass. Flashing found → needs-review (threshold measurement requires specialized analysis)."
+    },
+    "2.3.2": {
+      "handle": "Three Flashes",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "behavior",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:three-flashes"
+      ],
+      "house": {
+        "applicability": "Pages with flashing content.",
+        "expectation": "Nothing flashes more than three times per second, no threshold exception."
+      },
+      "evidence": [
+        "screenshot-full.png",
+        "dom.html"
+      ],
+      "hint": "Same scan as 2.3.1, stricter expectation."
+    },
+    "2.3.3": {
+      "handle": "Animation from Interactions",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "behavior",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:animation-from-interactions"
+      ],
+      "house": {
+        "applicability": "Pages with motion animation triggered by interaction (parallax, scroll-triggered effects).",
+        "expectation": "Motion animation can be disabled (e.g., prefers-reduced-motion is honored) unless essential."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Check stylesheets/scripts for scroll/parallax animation and whether prefers-reduced-motion is respected. No interaction-triggered motion → pass."
+    },
+    "2.4.1": {
+      "handle": "Bypass Blocks",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "structure",
+      "axeRules": [
+        "bypass"
+      ],
+      "procedureRefs": [
+        "act:cf77f2"
+      ],
+      "evidence": [
+        "axe.json",
+        "tab-order.json",
+        "page-meta.json"
+      ],
+      "hint": "A skip link, landmark structure, or heading structure must let keyboard users bypass repeated blocks (nav). Check the skip link is early in tab order and actually targets main content."
+    },
+    "2.4.2": {
+      "handle": "Page Titled",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "content",
+      "axeRules": [
+        "document-title"
+      ],
+      "procedureRefs": [
+        "act:2779a5",
+        "act:c4a8a4"
+      ],
+      "evidence": [
+        "axe.json",
+        "page-meta.json"
+      ],
+      "hint": "Axe confirms a non-empty title exists. Judgment: the title must describe this page's topic or purpose (not just the site name, not 'Untitled')."
+    },
+    "2.4.3": {
+      "handle": "Focus Order",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "keyboard",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:focus-order"
+      ],
+      "house": {
+        "applicability": "Pages that can be navigated sequentially where navigation sequence affects meaning or operation.",
+        "expectation": "Focus moves in an order that preserves meaning and operability (generally matching visual reading order; dialogs trap focus appropriately)."
+      },
+      "evidence": [
+        "tab-order.json",
+        "screenshot-full.png"
+      ],
+      "hint": "Walk the tab-order trace against the screenshot: does focus jump around visually? Positive tabindex values are a red flag."
+    },
+    "2.4.4": {
+      "handle": "Link Purpose (In Context)",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "content",
+      "axeRules": [
+        "area-alt",
+        "link-name"
+      ],
+      "procedureRefs": [
+        "act:c487ae",
+        "act:5effbb",
+        "act:fd3a94"
+      ],
+      "evidence": [
+        "axe.json",
+        "dom.html"
+      ],
+      "hint": "Axe finds links with no accessible name. Judgment: each link's purpose must be clear from its name plus its enclosing sentence/list/table context — flag bare 'click here'/'read more' patterns without disambiguating context."
+    },
+    "2.4.5": {
+      "handle": "Multiple Ways",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "structure",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:multiple-ways"
+      ],
+      "house": {
+        "applicability": "Pages that are part of a set (site), excluding steps in a process.",
+        "expectation": "More than one way exists to locate the page: navigation menu plus search, sitemap, or index."
+      },
+      "evidence": [
+        "dom.html",
+        "page-meta.json"
+      ],
+      "hint": "Single-page audit checks presence of at least two mechanisms (nav + search box or sitemap link). Full verification is cross-page; verdict needs-review if only inferable."
+    },
+    "2.4.6": {
+      "handle": "Headings and Labels",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "content",
+      "axeRules": [],
+      "procedureRefs": [
+        "act:b49b2e",
+        "act:cc0f0a"
+      ],
+      "evidence": [
+        "page-meta.json",
+        "dom.html",
+        "screenshot-full.png"
+      ],
+      "hint": "Read every heading and form label: does each describe its section or control? Generic ('Section 1') or wrong headings/labels fail."
+    },
+    "2.4.7": {
+      "handle": "Focus Visible",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "keyboard",
+      "axeRules": [],
+      "procedureRefs": [
+        "act:oj04fd"
+      ],
+      "evidence": [
+        "tab-order.json"
+      ],
+      "hint": "The tab-order trace records whether each focused element showed a visible indicator. Any focusable element with no visible focus indication fails (outline:none without replacement is the classic cause)."
+    },
+    "2.4.8": {
+      "handle": "Location",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "structure",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:location"
+      ],
+      "house": {
+        "applicability": "Pages within a set of pages.",
+        "expectation": "Information about the user's location within the set is available (breadcrumbs, highlighted nav item, sitemap position)."
+      },
+      "evidence": [
+        "dom.html",
+        "screenshot-desktop.png"
+      ],
+      "hint": "Look for breadcrumbs or a current-page indicator in navigation (aria-current, active styling with programmatic equivalent)."
+    },
+    "2.4.9": {
+      "handle": "Link Purpose (Link Only)",
+      "level": "AAA",
+      "method": "partial",
+      "judgmentGroup": "content",
+      "axeRules": [
+        "identical-links-same-purpose"
+      ],
+      "procedureRefs": [
+        "act:c487ae",
+        "act:aizyf1",
+        "act:b20e66"
+      ],
+      "evidence": [
+        "axe.json",
+        "dom.html"
+      ],
+      "hint": "Stricter than 2.4.4: each link's purpose must be clear from its accessible name alone, without surrounding context."
+    },
+    "2.4.10": {
+      "handle": "Section Headings",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "structure",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:section-headings"
+      ],
+      "house": {
+        "applicability": "Content organized into sections.",
+        "expectation": "Each content section begins with a heading."
+      },
+      "evidence": [
+        "page-meta.json",
+        "screenshot-full.png"
+      ],
+      "hint": "Compare the heading outline against the visual sections in the screenshot; unheaded sections fail."
+    },
+    "2.4.11": {
+      "handle": "Focus Not Obscured (Minimum)",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "keyboard",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:focus-not-obscured-minimum"
+      ],
+      "house": {
+        "applicability": "Pages with sticky/fixed content (headers, footers, cookie banners) that can overlap focused elements.",
+        "expectation": "No focused element is entirely hidden by author-created content."
+      },
+      "evidence": [
+        "tab-order.json",
+        "screenshot-desktop.png"
+      ],
+      "hint": "The tab-order trace records element visibility at focus time; sticky headers/footers plus scroll behavior are the usual culprits. No fixed overlays → pass."
+    },
+    "2.4.12": {
+      "handle": "Focus Not Obscured (Enhanced)",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "keyboard",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:focus-not-obscured-enhanced"
+      ],
+      "house": {
+        "applicability": "Same as 2.4.11.",
+        "expectation": "No part of any focused element is hidden by author-created content."
+      },
+      "evidence": [
+        "tab-order.json",
+        "screenshot-desktop.png"
+      ],
+      "hint": "Stricter 2.4.11: even partial obscuring fails."
+    },
+    "2.4.13": {
+      "handle": "Focus Appearance",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "keyboard",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:focus-appearance"
+      ],
+      "house": {
+        "applicability": "Focusable UI components with a visible focus indicator.",
+        "expectation": "The indicator is at least as large as a 2px perimeter and has 3:1 contrast between focused and unfocused states."
+      },
+      "evidence": [
+        "tab-order.json"
+      ],
+      "hint": "Requires measuring the focus indicator; from trace screenshots, judge size and contrast, verdict needs-review when marginal."
+    },
+    "2.5.1": {
+      "handle": "Pointer Gestures",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "behavior",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:pointer-gestures"
+      ],
+      "house": {
+        "applicability": "Functionality operated by multipoint or path-based gestures (pinch, swipe, drag-drawn paths).",
+        "expectation": "A single-pointer alternative exists unless the gesture is essential."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Look for touch/gesture handlers (touchmove, pointer events with path logic), carousels requiring swipe, map pinch-zoom. None → not-applicable."
+    },
+    "2.5.2": {
+      "handle": "Pointer Cancellation",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "behavior",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:pointer-cancellation"
+      ],
+      "house": {
+        "applicability": "Functionality operated by a single pointer.",
+        "expectation": "No down-event completion (mousedown/touchstart triggering actions), or abort/undo is available."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Search scripts for mousedown/touchstart handlers that complete actions; standard click handlers pass."
+    },
+    "2.5.3": {
+      "handle": "Label in Name",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "forms",
+      "axeRules": [
+        "label-content-name-mismatch"
+      ],
+      "procedureRefs": [
+        "act:2ee8b8"
+      ],
+      "evidence": [
+        "axe.json",
+        "dom.html"
+      ],
+      "hint": "For controls with visible text labels, the accessible name must contain that visible text (speech-input users say what they see). Axe's rule covers most cases; verify aria-label overrides don't diverge from visible text."
+    },
+    "2.5.4": {
+      "handle": "Motion Actuation",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "behavior",
+      "axeRules": [],
+      "procedureRefs": [
+        "act:7677a9",
+        "act:c249d5"
+      ],
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Applicable only if device-motion input exists (devicemotion/deviceorientation listeners). Must have UI alternative and be disableable. None → not-applicable (the common case)."
+    },
+    "2.5.5": {
+      "handle": "Target Size (Enhanced)",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "visual",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:target-size-enhanced"
+      ],
+      "house": {
+        "applicability": "Pointer targets, except inline links and where equivalent large targets exist.",
+        "expectation": "Targets are at least 44×44 CSS pixels."
+      },
+      "evidence": [
+        "screenshot-full.png",
+        "tab-order.json"
+      ],
+      "hint": "Judge small controls (icon buttons, close buttons) against the 44px bar using the trace's element geometry when available."
+    },
+    "2.5.6": {
+      "handle": "Concurrent Input Mechanisms",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "behavior",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:concurrent-input"
+      ],
+      "house": {
+        "applicability": "All pages.",
+        "expectation": "Content does not restrict input modality (no blocking touch when a mouse is present, no keyboard-only assumptions)."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Look for pointer-type sniffing or handlers that disable modalities. Absent that, pass."
+    },
+    "2.5.7": {
+      "handle": "Dragging Movements",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "behavior",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:dragging-movements"
+      ],
+      "house": {
+        "applicability": "Functionality that uses dragging (sliders, drag-and-drop, sortable lists).",
+        "expectation": "A single-pointer no-drag alternative exists unless dragging is essential."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Look for drag handlers (dragstart, pointermove-based dragging). None → not-applicable."
+    },
+    "2.5.8": {
+      "handle": "Target Size (Minimum)",
+      "level": "AA",
+      "method": "partial",
+      "judgmentGroup": "visual",
+      "axeRules": [
+        "target-size"
+      ],
+      "procedureRefs": [
+        "house:target-size-minimum"
+      ],
+      "house": {
+        "applicability": "Pointer targets, with exceptions for spacing, equivalents, inline targets, user-agent defaults, and essential presentations.",
+        "expectation": "Targets are at least 24×24 CSS pixels or have sufficient spacing."
+      },
+      "evidence": [
+        "axe.json",
+        "screenshot-full.png"
+      ],
+      "hint": "Axe's target-size rule measures most cases; judgment covers its incompletes and the exception analysis."
+    },
+    "3.1.1": {
+      "handle": "Language of Page",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "content",
+      "axeRules": [
+        "html-has-lang",
+        "html-lang-valid",
+        "html-xml-lang-mismatch"
+      ],
+      "procedureRefs": [
+        "act:b5c3f8",
+        "act:bf051a",
+        "act:ucwvc8"
+      ],
+      "evidence": [
+        "axe.json",
+        "page-meta.json",
+        "dom.html"
+      ],
+      "hint": "Axe checks lang exists and is valid. Judgment: the declared language must match the page's actual primary language."
+    },
+    "3.1.2": {
+      "handle": "Language of Parts",
+      "level": "AA",
+      "method": "partial",
+      "judgmentGroup": "content",
+      "axeRules": [
+        "valid-lang"
+      ],
+      "procedureRefs": [
+        "act:de46e4",
+        "act:off6ek"
+      ],
+      "evidence": [
+        "axe.json",
+        "dom.html"
+      ],
+      "hint": "Judgment: find passages in a different language than the page (quotes, names of works, navigation in another locale) and check they carry their own lang attribute. Proper names and technical terms are exempt."
+    },
+    "3.1.3": {
+      "handle": "Unusual Words",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "content",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:unusual-words"
+      ],
+      "house": {
+        "applicability": "Text containing idioms, jargon, or words used in unusual ways.",
+        "expectation": "A mechanism identifies definitions (inline definitions, glossary, dfn elements)."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Scan prose for unexplained jargon; check for glossary links or definitions."
+    },
+    "3.1.4": {
+      "handle": "Abbreviations",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "content",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:abbreviations"
+      ],
+      "house": {
+        "applicability": "Text containing abbreviations.",
+        "expectation": "A mechanism for the expanded form exists (abbr elements, first-use expansion, glossary)."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Find abbreviations in the text; check for expansions on first use or abbr markup."
+    },
+    "3.1.5": {
+      "handle": "Reading Level",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "content",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:reading-level"
+      ],
+      "house": {
+        "applicability": "Text requiring reading ability beyond lower secondary education.",
+        "expectation": "Supplemental content or a simpler version is available."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Judge the prose's reading level; if advanced, look for summaries, illustrations, or simplified versions."
+    },
+    "3.1.6": {
+      "handle": "Pronunciation",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "content",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:pronunciation"
+      ],
+      "house": {
+        "applicability": "Words whose meaning is ambiguous without pronunciation.",
+        "expectation": "A mechanism gives the pronunciation (ruby, phonetic spelling, audio)."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Rarely applicable outside specific languages/content; usually not-applicable."
+    },
+    "3.2.1": {
+      "handle": "On Focus",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "keyboard",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:on-focus"
+      ],
+      "house": {
+        "applicability": "All focusable components.",
+        "expectation": "Receiving focus does not trigger a change of context (no navigation, form submission, or focus movement on focus alone)."
+      },
+      "evidence": [
+        "tab-order.json",
+        "dom.html"
+      ],
+      "hint": "The tab-order trace would show unexpected URL changes or focus jumps during traversal; also scan for onfocus handlers with navigation."
+    },
+    "3.2.2": {
+      "handle": "On Input",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "forms",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:on-input"
+      ],
+      "house": {
+        "applicability": "UI components that accept user input.",
+        "expectation": "Changing a control's value does not automatically change context unless the user is warned beforehand (no auto-submitting selects)."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Look for onchange handlers that navigate or submit (select elements with location changes are the classic fail)."
+    },
+    "3.2.3": {
+      "handle": "Consistent Navigation",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "structure",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:consistent-navigation"
+      ],
+      "house": {
+        "applicability": "Sets of pages with repeated navigation.",
+        "expectation": "Repeated navigation occurs in the same relative order on each page."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "notes": "Cross-page criterion: a single-page audit cannot verify it. Record needs-review with a note until the multi-page phase.",
+      "hint": "Single page: describe the navigation structure for later comparison; verdict needs-review."
+    },
+    "3.2.4": {
+      "handle": "Consistent Identification",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "structure",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:consistent-identification"
+      ],
+      "house": {
+        "applicability": "Components with the same functionality within a set of pages.",
+        "expectation": "Same-function components are identified consistently (same names, icons, labels)."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "notes": "Cross-page criterion: within one page, check internal consistency (e.g., two search boxes labeled differently); full verdict needs the multi-page phase.",
+      "hint": "Check same-page repeated components for consistent labeling; verdict needs-review for the cross-page part."
+    },
+    "3.2.5": {
+      "handle": "Change on Request",
+      "level": "AAA",
+      "method": "partial",
+      "judgmentGroup": "behavior",
+      "axeRules": [
+        "meta-refresh-no-exceptions"
+      ],
+      "procedureRefs": [
+        "act:bc659a",
+        "act:bisz58",
+        "house:change-on-request"
+      ],
+      "evidence": [
+        "axe.json",
+        "dom.html"
+      ],
+      "hint": "All context changes must be user-initiated or disableable: no auto-redirects, auto-refresh, popups, or auto-forwarding.",
+      "house": {
+        "applicability": "Changes of context (navigation, new windows, focus moves, content replacement).",
+        "expectation": "All changes of context are initiated by explicit user request, or a mechanism exists to turn off automatic changes."
+      }
+    },
+    "3.2.6": {
+      "handle": "Consistent Help",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "structure",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:consistent-help"
+      ],
+      "house": {
+        "applicability": "Sets of pages offering help mechanisms (contact info, human help, self-help, automated help).",
+        "expectation": "Help mechanisms appear in the same relative order across pages."
+      },
+      "evidence": [
+        "dom.html",
+        "screenshot-full.png"
+      ],
+      "notes": "Cross-page criterion; single page records where help appears, verdict needs-review.",
+      "hint": "Identify help mechanisms (contact link, chat widget) and their position for later cross-page comparison."
+    },
+    "3.3.1": {
+      "handle": "Error Identification",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "forms",
+      "axeRules": [],
+      "procedureRefs": [
+        "act:36b590"
+      ],
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Applicable if input errors can be detected (forms with validation). Errors must be identified in text naming the field and problem. Static capture sees markup only — if forms with validation exist, verdict needs-review unless error patterns are inspectable (aria-invalid, error containers)."
+    },
+    "3.3.2": {
+      "handle": "Labels or Instructions",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "forms",
+      "axeRules": [
+        "form-field-multiple-labels"
+      ],
+      "procedureRefs": [
+        "house:labels-or-instructions"
+      ],
+      "house": {
+        "applicability": "Content requiring user input.",
+        "expectation": "Every input has a label or instructions sufficient to know what to enter (required formats stated, required fields indicated)."
+      },
+      "evidence": [
+        "dom.html",
+        "screenshot-full.png"
+      ],
+      "hint": "Check every form control has a visible label (placeholder alone fails); required-ness and expected format are communicated. No forms → not-applicable."
+    },
+    "3.3.3": {
+      "handle": "Error Suggestion",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "forms",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:error-suggestion"
+      ],
+      "house": {
+        "applicability": "Detected input errors where correction suggestions are known.",
+        "expectation": "Suggestions are provided to the user (unless security-sensitive)."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "notes": "Behavioral: static capture can rarely verify; if validating forms exist, verdict needs-review.",
+      "hint": "Inspect validation markup/messages if present in DOM; otherwise needs-review for pages with forms, not-applicable without forms."
+    },
+    "3.3.4": {
+      "handle": "Error Prevention (Legal, Financial, Data)",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "forms",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:error-prevention-legal"
+      ],
+      "house": {
+        "applicability": "Pages where submissions cause legal commitments, financial transactions, or data modification/deletion.",
+        "expectation": "Submissions are reversible, checked, or confirmed."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Applicable to checkout/legal/data-editing pages; most content pages are not-applicable."
+    },
+    "3.3.5": {
+      "handle": "Help",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "forms",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:help"
+      ],
+      "house": {
+        "applicability": "Pages requiring user input.",
+        "expectation": "Context-sensitive help is available (field-level help, instructions, help links)."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "For forms, look for help affordances near inputs. No input → not-applicable."
+    },
+    "3.3.6": {
+      "handle": "Error Prevention (All)",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "forms",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:error-prevention-all"
+      ],
+      "house": {
+        "applicability": "All pages requiring the user to submit information.",
+        "expectation": "Submissions are reversible, checked, or confirmed."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Like 3.3.4 but for every submission, not just consequential ones."
+    },
+    "3.3.7": {
+      "handle": "Redundant Entry",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "forms",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:redundant-entry"
+      ],
+      "house": {
+        "applicability": "Processes asking for information the user already entered in the same process.",
+        "expectation": "Previously entered information is auto-populated or selectable, unless re-entry is essential or for security."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Single-page: applicable only to multi-step forms visible on the page; usually needs-review or not-applicable."
+    },
+    "3.3.8": {
+      "handle": "Accessible Authentication (Minimum)",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "forms",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:accessible-authentication-minimum"
+      ],
+      "house": {
+        "applicability": "Pages with authentication steps involving cognitive function tests (memorized passwords are exempt when paste/managers work, CAPTCHAs and puzzles are not).",
+        "expectation": "A cognitive-test-free alternative exists, or the test has assistance (object recognition and personal-content exemptions apply)."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Check login forms: password fields must not block paste or password managers (autocomplete off on password fields, onpaste blockers); CAPTCHAs need alternatives. No auth → not-applicable."
+    },
+    "3.3.9": {
+      "handle": "Accessible Authentication (Enhanced)",
+      "level": "AAA",
+      "method": "judgment",
+      "judgmentGroup": "forms",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:accessible-authentication-enhanced"
+      ],
+      "house": {
+        "applicability": "Same as 3.3.8 without the object-recognition and personal-content exemptions.",
+        "expectation": "No cognitive function test in authentication at all, or an alternative/assistance exists."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Stricter 3.3.8; no auth → not-applicable."
+    },
+    "4.1.1": {
+      "handle": "Parsing (Obsolete and removed)",
+      "level": "",
+      "method": "obsolete",
+      "judgmentGroup": null,
+      "axeRules": [],
+      "procedureRefs": [],
+      "evidence": [],
+      "notes": "Removed from WCAG 2.2 (always satisfied per W3C). Verdict is always not-applicable; report should note the removal. Duplicate-ID issues that matter surface under 1.3.1/4.1.2.",
+      "hint": ""
+    },
+    "4.1.2": {
+      "handle": "Name, Role, Value",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "structure",
+      "axeRules": [
+        "area-alt",
+        "aria-allowed-attr",
+        "aria-braille-equivalent",
+        "aria-command-name",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-input-field-name",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roledescription",
+        "aria-roles",
+        "aria-tab-name",
+        "aria-toggle-field-name",
+        "aria-tooltip-name",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "duplicate-id-aria",
+        "frame-title-unique",
+        "frame-title",
+        "input-button-name",
+        "input-image-alt",
+        "label",
+        "link-name",
+        "nested-interactive",
+        "select-name",
+        "summary-name"
+      ],
+      "procedureRefs": [
+        "act:97a4e1",
+        "act:c487ae",
+        "act:e086e5",
+        "act:5f99a7",
+        "act:674b10",
+        "act:6a7281",
+        "act:4e8ab6",
+        "act:6cfa84",
+        "act:m6b1q3",
+        "act:2t702h",
+        "act:307n5z"
+      ],
+      "evidence": [
+        "axe.json",
+        "dom.html",
+        "tab-order.json"
+      ],
+      "hint": "Axe covers most name/role/value mechanics. Judgment: custom widgets (divs acting as buttons/tabs/menus) need correct roles, accessible names, and state exposure (aria-expanded, aria-selected); check against the ARIA APG pattern for each widget type."
+    },
+    "4.1.3": {
+      "handle": "Status Messages",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "structure",
+      "axeRules": [],
+      "procedureRefs": [
+        "house:status-messages"
+      ],
+      "house": {
+        "applicability": "Pages that present status messages (results counts, form success/error notices, progress updates) without moving focus to them.",
+        "expectation": "Status messages have roles or live-region properties (role=status, role=alert, aria-live) so AT announces them."
+      },
+      "evidence": [
+        "dom.html"
+      ],
+      "hint": "Find message containers in the DOM (toasts, inline confirmations, cart counters) and check for live-region markup. No dynamic status messages → not-applicable."
+    }
+  }
+}
