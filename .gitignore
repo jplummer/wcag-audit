@@ -1,2 +1,4 @@
 node_modules/
 .superpowers/
+reports/
+.DS_Store

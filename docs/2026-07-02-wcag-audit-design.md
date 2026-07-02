@@ -47,7 +47,7 @@ wcag-audit/
     capture.js              — Playwright: load URL, run axe-core, write evidence bundle
     run-audit.js            — create a run record: one entry per criterion, automated verdicts filled from axe results via checks-map
     report.js               — run record → markdown report (pass / fail / needs-review by criterion, findings with remedies citing Techniques/APG)
-  data/
+  reports/                  — gitignored; run output lives here, not committed
     <property-slug>/runs/<timestamp>/
       run.json              — the run record (schema below)
       evidence/             — axe.json, dom.html, screenshots, tab-order.json, page-meta.json

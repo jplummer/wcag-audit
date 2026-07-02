@@ -7,6 +7,8 @@ description: Run a full WCAG 2.2 audit of a public page — automated axe checks
 
 Audit one public page against all 87 WCAG 2.2 success criteria. Scripts do the deterministic work; you do the judgment work, criterion by criterion, following the procedure the checks map names — never an improvised check.
 
+Don't use the session task tracker (TaskCreate/TaskUpdate) for this workflow — `run.json` is the source of truth for progress; a separate tracker just duplicates it and stalls mid-run on some models.
+
 Usage: `/wcag-audit <url> [--groups content,structure,...] [--levels A,AA]`
 
 ## Phase 1: capture and automated verdicts
@@ -15,7 +17,7 @@ Usage: `/wcag-audit <url> [--groups content,structure,...] [--levels A,AA]`
 node scripts/run-audit.js <url> [--property <slug>] [--groups all] [--levels A,AA,AAA]
 ```
 
-This captures the evidence bundle and writes `data/<property>/runs/<timestamp>/run.json` with one entry per criterion. Automated (axe) failures are already recorded as `fail` with findings. Note the run directory it prints; everything below happens there.
+This captures the evidence bundle and writes `reports/<property>/runs/<timestamp>/run.json` with one entry per criterion. Automated (axe) failures are already recorded as `fail` with findings. Note the run directory it prints; everything below happens there.
 
 If the script errors, stop and show the user the error — do not improvise a capture.
 
@@ -61,7 +63,7 @@ Also review the criterion-level `axeIncomplete` entries where present (axe could
 ## Phase 3: report
 
 ```
-node scripts/report.js data/<property>/runs/<timestamp>
+node scripts/report.js reports/<property>/runs/<timestamp>
 ```
 
 Then give the user the summary: counts by verdict, the failed criteria with their worst findings, and where the full report and run record live. If any criteria are `needs-review`, list what a human should verify by hand.

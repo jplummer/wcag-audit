@@ -302,7 +302,7 @@ function main() {
   const levels = resolveLevels(levelsArg);
 
   const { iso, dirSafe } = makeTimestamps(new Date());
-  const runDir = path.join(ROOT_DIR, 'data', property, 'runs', dirSafe);
+  const runDir = path.join(ROOT_DIR, 'reports', property, 'runs', dirSafe);
   const evidenceDir = path.join(runDir, 'evidence');
 
   fs.mkdirSync(runDir, { recursive: true });

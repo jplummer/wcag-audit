@@ -26,7 +26,7 @@ node scripts/run-audit.js <url>         # capture + automated verdicts
 node scripts/report.js <run-dir>        # render report from run.json
 ```
 
-Run records accumulate in `data/<property-slug>/runs/<timestamp>/` — that history is the basis for later statistics and differential reporting.
+Run records accumulate in `reports/<property-slug>/runs/<timestamp>/` — that history is the basis for later statistics and differential reporting. `reports/` is gitignored; it's local output, not checked-in source.
 
 ## Authoritative sources
 
