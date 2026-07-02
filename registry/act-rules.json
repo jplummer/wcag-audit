@@ -1,0 +1,1737 @@
+{
+  "source": "https://raw.githubusercontent.com/w3c/wcag-act-rules/main/wcag-mapping.json",
+  "fetchedAt": "2026-07-02T19:31:46.122Z",
+  "rules": [
+    {
+      "id": "047fe0",
+      "name": "Document has heading for non-repeated content",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/047fe0/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the non-repeated content contains a heading",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "Accessibility Tree",
+        "CSS Styling",
+        "DOM Tree"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "09o5cg",
+      "name": "Text has enhanced contrast",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/09o5cg/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the highest possible contrast of every text character with its background meets the enhanced contrast requirement.",
+      "successCriteria": [
+        "contrast-enhanced",
+        "contrast-minimum"
+      ],
+      "scNums": [
+        "1.4.3",
+        "1.4.6"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "0ssw9k",
+      "name": "Scrollable content can be reached with sequential focus navigation",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/0ssw9k/",
+      "ruleType": "atomic",
+      "description": "This rule checks that scrollable elements or their descendants can be reached with sequential focus navigation so that they can be scrolled by keyboard",
+      "successCriteria": [
+        "keyboard",
+        "keyboard-no-exception"
+      ],
+      "scNums": [
+        "2.1.1",
+        "2.1.3"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "0va7u6",
+      "name": "HTML images contain no text",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/0va7u6/",
+      "ruleType": "atomic",
+      "description": "This rule checks that images of text are not used",
+      "successCriteria": [
+        "images-of-text",
+        "images-of-text-no-exception"
+      ],
+      "scNums": [
+        "1.4.5",
+        "1.4.9"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "1a02b0",
+      "name": "Audio and visuals of video element have transcript",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/1a02b0/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that non-streaming `video` elements have all audio and visual information available in a transcript.",
+      "successCriteria": [
+        "media-alternative-prerecorded",
+        "info-and-relationships",
+        "audio-only-and-video-only-prerecorded"
+      ],
+      "scNums": [
+        "1.2.1",
+        "1.2.8",
+        "1.3.1"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Audio output",
+        "Visual output",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "1ea59c",
+      "name": "Video element visual content has audio description",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/1ea59c/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that non-streaming `video` elements have all visual information also contained in the audio.",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Audio output",
+        "Visual output",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "1ec09b",
+      "name": "Video element visual content has strict accessible alternative",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/1ec09b/proposed/",
+      "ruleType": "composite",
+      "description": "This rule checks that `video` elements with audio have audio description.",
+      "successCriteria": [
+        "audio-description-prerecorded"
+      ],
+      "scNums": [
+        "1.2.5"
+      ],
+      "inputAspects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "23a2a8",
+      "name": "Image has non-empty accessible name",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/23a2a8/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each image either has a non-empty accessible name or is marked up as decorative.",
+      "successCriteria": [
+        "non-text-content"
+      ],
+      "scNums": [
+        "1.1.1"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "24afc2",
+      "name": "Important letter spacing in style attributes is wide enough",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/24afc2/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the `style` attribute is not used to prevent adjusting `letter-spacing` by using `!important`, except if it's at least 0.12 times the font size.",
+      "successCriteria": [
+        "text-spacing"
+      ],
+      "scNums": [
+        "1.4.12"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "2779a5",
+      "name": "HTML page has non-empty title",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/2779a5/",
+      "ruleType": "atomic",
+      "description": "This rule checks that a non-embedded HTML page has a non-empty title.",
+      "successCriteria": [
+        "page-titled"
+      ],
+      "scNums": [
+        "2.4.2"
+      ],
+      "inputAspects": [
+        "DOM Tree"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "2eb176",
+      "name": "Audio element content has transcript",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/2eb176/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that `audio` elements have a transcript that includes all auditory information.",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Audio output",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "2ee8b8",
+      "name": "Visible label is part of accessible name",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/2ee8b8/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that interactive elements labeled through content have their visible label as part of their accessible name.",
+      "successCriteria": [
+        "label-in-name"
+      ],
+      "scNums": [
+        "2.5.3"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "2t702h",
+      "name": "Summary element has non-empty accessible name",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/2t702h/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each `summary` element has a non-empty accessible name.",
+      "successCriteria": [
+        "name-role-value"
+      ],
+      "scNums": [
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "307n5z",
+      "name": "Element with presentational children has no focusable content",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/307n5z/",
+      "ruleType": "atomic",
+      "description": "This rule checks that elements with a role that makes its children presentational do not contain focusable elements.",
+      "successCriteria": [
+        "name-role-value"
+      ],
+      "scNums": [
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "36b590",
+      "name": "Error message describes invalid form field value",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/36b590/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that text error messages provided when the user completes a form field with invalid values or using an invalid format, identify the cause of the error or how to fix the error.",
+      "successCriteria": [
+        "error-identification"
+      ],
+      "scNums": [
+        "3.3.1"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "3e12e1",
+      "name": "Block of repeated content is collapsible",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/3e12e1/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that repeated blocks of content are collapsible",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "Accessibility Tree",
+        "CSS Styling",
+        "DOM Tree"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "3ea0c8",
+      "name": "Id attribute value is unique",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/3ea0c8/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that all `id` attribute values on a single page are unique.",
+      "successCriteria": [
+        "parsing"
+      ],
+      "scNums": [
+        "4.1.1"
+      ],
+      "inputAspects": [
+        "DOM Tree"
+      ],
+      "status": "deprecated"
+    },
+    {
+      "id": "46ca7f",
+      "name": "Element marked as decorative is not exposed",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/46ca7f/",
+      "ruleType": "atomic",
+      "description": "This rule checks that elements marked as decorative either are not included in the accessibility tree, or have a presentational role.",
+      "successCriteria": [
+        "non-text-content"
+      ],
+      "scNums": [
+        "1.1.1"
+      ],
+      "inputAspects": [
+        "Accessibility tree",
+        "CSS styling",
+        "DOM tree"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "4b1c6c",
+      "name": "Iframe elements with identical accessible names have equivalent purpose",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/4b1c6c/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that `iframe` elements with identical accessible names embed the same resource or equivalent resources.",
+      "successCriteria": [
+        "name-role-value"
+      ],
+      "scNums": [
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "4c31df",
+      "name": "Audio or video element that plays automatically has a control mechanism",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/4c31df/proposed/",
+      "ruleType": "atomic",
+      "description": "audio or video that plays automatically must have a control mechanism.",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Audio output",
+        "Visual output"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "4e8ab6",
+      "name": "Element with role attribute has required states and properties",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/4e8ab6/",
+      "ruleType": "atomic",
+      "description": "This rule checks that elements that have an explicit role also specify all required states and properties.",
+      "successCriteria": [
+        "info-and-relationships",
+        "name-role-value"
+      ],
+      "scNums": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "DOM Tree"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "59796f",
+      "name": "Image button has non-empty accessible name",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/59796f/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each image button element has a non-empty accessible name.",
+      "successCriteria": [
+        "non-text-content",
+        "name-role-value"
+      ],
+      "scNums": [
+        "1.1.1",
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "59br37",
+      "name": "Zoomed text node is not clipped with CSS overflow",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/59br37/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that text nodes are not unintentionally clipped by overflow, when a page is zoomed to 200% on 1280 by 1024 viewport;",
+      "successCriteria": [
+        "resize-text"
+      ],
+      "scNums": [
+        "1.4.4"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "5b7ae0",
+      "name": "HTML page lang and xml:lang attributes have matching values",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/5b7ae0/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that both `lang` and `xml:lang` attributes on the root element of a non-embedded HTML page, have the same primary language subtag.",
+      "successCriteria": [
+        "language-of-page"
+      ],
+      "scNums": [
+        "3.1.1"
+      ],
+      "inputAspects": [
+        "DOM Tree"
+      ],
+      "status": "deprecated"
+    },
+    {
+      "id": "5c01ea",
+      "name": "ARIA state or property is permitted",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/5c01ea/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that WAI-ARIA states or properties are allowed for the element they are specified on.",
+      "successCriteria": [
+        "info-and-relationships",
+        "name-role-value"
+      ],
+      "scNums": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "CSS styling",
+        "DOM Tree"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "5effbb",
+      "name": "Link in context is descriptive",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/5effbb/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the accessible name of a link together with its context describes its purpose.",
+      "successCriteria": [
+        "link-purpose-in-context",
+        "link-purpose-link-only"
+      ],
+      "scNums": [
+        "2.4.4",
+        "2.4.9"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "5f99a7",
+      "name": "ARIA attribute is defined in WAI-ARIA",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/5f99a7/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each `aria-` attribute specified is defined in ARIA 1.2.",
+      "successCriteria": [
+        "info-and-relationships",
+        "name-role-value"
+      ],
+      "scNums": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "DOM Tree"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "674b10",
+      "name": "Role attribute has valid value",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/674b10/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each `role` attribute has a valid value.",
+      "successCriteria": [
+        "info-and-relationships",
+        "name-role-value"
+      ],
+      "scNums": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "6a7281",
+      "name": "ARIA state or property has valid value",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/6a7281/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each ARIA state or property has a valid value type.",
+      "successCriteria": [
+        "info-and-relationships",
+        "name-role-value"
+      ],
+      "scNums": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "6cfa84",
+      "name": "Element with aria-hidden has no content in sequential focus navigation",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/6cfa84/",
+      "ruleType": "atomic",
+      "description": "This rule checks that elements with an `aria-hidden` attribute do not contain elements that are part of the sequential focus navigation and focusable.",
+      "successCriteria": [
+        "name-role-value"
+      ],
+      "scNums": [
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "73f2c2",
+      "name": "Autocomplete attribute has valid value",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/73f2c2/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the HTML `autocomplete` attribute has a correct value.",
+      "successCriteria": [
+        "identify-input-purpose"
+      ],
+      "scNums": [
+        "1.3.5"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "7677a9",
+      "name": "Device motion based changes to the content can also be created from the user interface",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/7677a9/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that changes to the content of a web page that result from device motion events can also be caused by user interface components.",
+      "successCriteria": [
+        "motion-actuation"
+      ],
+      "scNums": [
+        "2.5.4"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Accessibility tree"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "78fd32",
+      "name": "Important line height in style attributes is wide enough",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/78fd32/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the `style` attribute is not used to prevent adjusting `line-height` by using `!important`, except if it's at least 1.5 times the font size.",
+      "successCriteria": [
+        "text-spacing"
+      ],
+      "scNums": [
+        "1.4.12"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "7d6734",
+      "name": "SVG element with explicit role has non-empty accessible name",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/7d6734/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each SVG image element that is explicitly included in the accessibility tree has a non-empty accessible name.",
+      "successCriteria": [
+        "non-text-content"
+      ],
+      "scNums": [
+        "1.1.1"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "80af7b",
+      "name": "Focusable element has no keyboard trap",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/80af7b/proposed/",
+      "ruleType": "composite",
+      "description": "This rule checks for keyboard traps. This includes use of both standard and non-standard keyboard navigation to navigate through all content without becoming trapped.",
+      "successCriteria": [
+        "no-keyboard-trap"
+      ],
+      "scNums": [
+        "2.1.2"
+      ],
+      "inputAspects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "80f0bf",
+      "name": "Audio or video element avoids automatically playing audio",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/80f0bf/proposed/",
+      "ruleType": "composite",
+      "description": "This rule checks that audio or video that plays automatically does not have audio that lasts for more than 3 seconds or has an audio control mechanism to stop or mute it.",
+      "successCriteria": [
+        "audio-control"
+      ],
+      "scNums": [
+        "1.4.2"
+      ],
+      "inputAspects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "8fc3b6",
+      "name": "Object element rendering non-text content has non-empty accessible name",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/8fc3b6/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each `object` element rendering non-text content has a non-empty accessible name.",
+      "successCriteria": [
+        "non-text-content"
+      ],
+      "scNums": [
+        "1.1.1"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Accessibility Tree"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "97a4e1",
+      "name": "Button has non-empty accessible name",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/97a4e1/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each `button` element has a non-empty accessible name.",
+      "successCriteria": [
+        "name-role-value"
+      ],
+      "scNums": [
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "9bd38c",
+      "name": "Content has alternative for visual reference",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/9bd38c/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that when content is identified through a visual reference, there are also non-visual references identifying the same content.",
+      "successCriteria": [
+        "sensory-characteristics"
+      ],
+      "scNums": [
+        "1.3.3"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "CSS Styling",
+        "DOM Tree",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "9e45ec",
+      "name": "Important word spacing in style attributes is wide enough",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/9e45ec/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the `style` attribute is not used to prevent adjusting `word-spacing` by using `!important`, except if it's at least `0.16` times the font size.",
+      "successCriteria": [
+        "text-spacing"
+      ],
+      "scNums": [
+        "1.4.12"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "9eb3f6",
+      "name": "Image filename is accessible name for image",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/9eb3f6/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that image elements that use their source filename as their accessible name do so without loss of information to the user.",
+      "successCriteria": [
+        "non-text-content"
+      ],
+      "scNums": [
+        "1.1.1"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "deprecated"
+    },
+    {
+      "id": "a1b64e",
+      "name": "Focusable element has no keyboard trap via standard navigation",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/a1b64e/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks if it is possible to use standard keyboard navigation to navigate through all content on a web page without becoming trapped in any element.",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "a25f45",
+      "name": "Headers attribute specified on a cell refers to cells in the same table element",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/a25f45/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the `headers` attribute on a cell refer to other cells in the same `table` element.",
+      "successCriteria": [
+        "info-and-relationships"
+      ],
+      "scNums": [
+        "1.3.1"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "aaa1bf",
+      "name": "Audio or video element that plays automatically has no audio that lasts more than 3 seconds",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/aaa1bf/proposed/",
+      "ruleType": "atomic",
+      "description": "`audio` or `video` that plays automatically does not output audio for more than 3 seconds.",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Audio output",
+        "Visual output"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "ab4d13",
+      "name": "Video element content is media alternative for text",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/ab4d13/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks non-streaming `video` is a media alternative for text on the page.",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Audio output",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "ac7dc6",
+      "name": "Video element visual-only content has description track",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/ac7dc6/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that description tracks that come with non-streaming `video` elements, without audio, are descriptive.",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Audio output",
+        "Visual output",
+        "Language"
+      ],
+      "status": "deprecated"
+    },
+    {
+      "id": "afb423",
+      "name": "Audio element content is media alternative for text",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/afb423/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the `audio` element is a media alternative for text on the page.",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Audio output",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "afw4f7",
+      "name": "Text has minimum contrast",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/afw4f7/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the highest possible contrast of every text character with its background meets the minimal contrast requirement.",
+      "successCriteria": [
+        "contrast-minimum",
+        "contrast-enhanced"
+      ],
+      "scNums": [
+        "1.4.3",
+        "1.4.6"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "aizyf1",
+      "name": "Link is descriptive",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/aizyf1/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the accessible name of a link describes its purpose.",
+      "successCriteria": [
+        "link-purpose-link-only"
+      ],
+      "scNums": [
+        "2.4.9"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "akn7bn",
+      "name": "Iframe with interactive elements is not excluded from tab-order",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/akn7bn/",
+      "ruleType": "atomic",
+      "description": "This rule checks that `iframe` elements which contain keyboard focusable elements are not excluded from sequential focus navigation.",
+      "successCriteria": [
+        "keyboard",
+        "keyboard-no-exception"
+      ],
+      "scNums": [
+        "2.1.1",
+        "2.1.3"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "b20e66",
+      "name": "Links with identical accessible names have equivalent purpose",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/b20e66/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that links with identical accessible names resolve to the same resource or equivalent resources.",
+      "successCriteria": [
+        "link-purpose-link-only"
+      ],
+      "scNums": [
+        "2.4.9"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "b33eff",
+      "name": "Orientation of the page is not restricted using CSS transforms",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/b33eff/",
+      "ruleType": "atomic",
+      "description": "This rule checks that page content is not restricted to either `landscape` or `portrait` orientation using CSS transforms.",
+      "successCriteria": [
+        "orientation"
+      ],
+      "scNums": [
+        "1.3.4"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "b40fd1",
+      "name": "Document has a landmark with non-repeated content",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/b40fd1/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each page has an element with a landmark semantic role starting with non-repeated content",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "Accessibility Tree",
+        "CSS styling",
+        "DOM Tree"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "b49b2e",
+      "name": "Heading is descriptive",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/b49b2e/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that headings describe the topic or purpose of the content.",
+      "successCriteria": [
+        "headings-and-labels"
+      ],
+      "scNums": [
+        "2.4.6"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "b4f0c3",
+      "name": "Meta viewport allows for zoom",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/b4f0c3/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the `meta` element retains the user agent ability to zoom.",
+      "successCriteria": [
+        "resize-text",
+        "reflow"
+      ],
+      "scNums": [
+        "1.4.4",
+        "1.4.10"
+      ],
+      "inputAspects": [
+        "DOM Tree"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "b5c3f8",
+      "name": "HTML page has lang attribute",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/b5c3f8/",
+      "ruleType": "atomic",
+      "description": "This rule checks that an HTML page has a non-empty `lang` attribute.",
+      "successCriteria": [
+        "language-of-page"
+      ],
+      "scNums": [
+        "3.1.1"
+      ],
+      "inputAspects": [
+        "DOM Tree"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "bc4a75",
+      "name": "ARIA required owned elements",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/bc4a75/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that an element with a semantic role that restricts which elements it can own only owns such elements.",
+      "successCriteria": [
+        "info-and-relationships"
+      ],
+      "scNums": [
+        "1.3.1"
+      ],
+      "inputAspects": [
+        "Accessibility tree",
+        "CSS styling",
+        "DOM Tree"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "bc659a",
+      "name": "Meta element has no refresh delay",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/bc659a/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the `meta` element is not used for delayed redirecting or refreshing.",
+      "successCriteria": [
+        "timing-adjustable",
+        "interruptions",
+        "change-on-request"
+      ],
+      "scNums": [
+        "2.2.1",
+        "2.2.4",
+        "3.2.5"
+      ],
+      "inputAspects": [
+        "DOM Tree"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "bf051a",
+      "name": "HTML page lang attribute has valid language tag",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/bf051a/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the `lang` attribute of the root element of a non-embedded HTML page has a language tag with a known primary language subtag.",
+      "successCriteria": [
+        "language-of-page"
+      ],
+      "scNums": [
+        "3.1.1"
+      ],
+      "inputAspects": [
+        "DOM Tree"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "bisz58",
+      "name": "Meta element has no refresh delay (no exception)",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/bisz58/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the `meta` element is not used for delayed redirecting or refreshing.",
+      "successCriteria": [
+        "interruptions",
+        "change-on-request",
+        "timing-adjustable"
+      ],
+      "scNums": [
+        "2.2.1",
+        "2.2.4",
+        "3.2.5"
+      ],
+      "inputAspects": [
+        "DOM Tree"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c249d5",
+      "name": "Device motion based changes to the content can be disabled",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/c249d5/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that it is possible to disable any changes to the content of the web page resulting from device motion based events.",
+      "successCriteria": [
+        "motion-actuation"
+      ],
+      "scNums": [
+        "2.5.4"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Accessibility tree"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "c3232f",
+      "name": "Video element visual-only content has accessible alternative",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/c3232f/proposed/",
+      "ruleType": "composite",
+      "description": "This rule checks that `video` elements without audio have an alternative available.",
+      "successCriteria": [
+        "audio-only-and-video-only-prerecorded"
+      ],
+      "scNums": [
+        "1.2.1"
+      ],
+      "inputAspects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "c487ae",
+      "name": "Link has non-empty accessible name",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/c487ae/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each link has a non-empty accessible name.",
+      "successCriteria": [
+        "name-role-value",
+        "link-purpose-in-context",
+        "link-purpose-link-only",
+        "non-text-content"
+      ],
+      "scNums": [
+        "1.1.1",
+        "2.4.4",
+        "2.4.9",
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c4a8a4",
+      "name": "HTML page title is descriptive",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/c4a8a4/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the first title in an HTML web page describes the topic or purpose of that page.",
+      "successCriteria": [
+        "page-titled"
+      ],
+      "scNums": [
+        "2.4.2"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "Language"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c5a4ea",
+      "name": "Video element visual content has accessible alternative",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/c5a4ea/proposed/",
+      "ruleType": "composite",
+      "description": "This rule checks that `video` elements with audio have an alternative for the video content as audio or as text.",
+      "successCriteria": [
+        "audio-description-or-media-alternative-prerecorded",
+        "audio-description-prerecorded",
+        "media-alternative-prerecorded"
+      ],
+      "scNums": [
+        "1.2.3",
+        "1.2.5",
+        "1.2.8"
+      ],
+      "inputAspects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "cae760",
+      "name": "Iframe element has non-empty accessible name",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/cae760/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each `iframe` element has a non-empty accessible name.",
+      "successCriteria": [
+        "name-role-value"
+      ],
+      "scNums": [
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "cc0f0a",
+      "name": "Form field label is descriptive",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/cc0f0a/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that labels describe the purpose of form field elements.",
+      "successCriteria": [
+        "headings-and-labels"
+      ],
+      "scNums": [
+        "2.4.6"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "cf77f2",
+      "name": "Bypass Blocks of Repeated Content",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/cf77f2/proposed/",
+      "ruleType": "composite",
+      "description": "This rule checks that each page has a mechanism to bypass repeated blocks of content.",
+      "successCriteria": [
+        "bypass-blocks"
+      ],
+      "scNums": [
+        "2.4.1"
+      ],
+      "inputAspects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "d0f69e",
+      "name": "Table header cell has assigned cells",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/d0f69e/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each table header has assigned cells in a table element.",
+      "successCriteria": [
+        "info-and-relationships"
+      ],
+      "scNums": [
+        "1.3.1"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "CSS styling",
+        "DOM Tree"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "d7ba54",
+      "name": "Video element visual-only content has audio track alternative",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/d7ba54/proposed/",
+      "ruleType": "atomic",
+      "description": "Non-streaming `video` elements without audio must have an audio alternative.",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Audio output",
+        "Visual output",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "de46e4",
+      "name": "Element with lang attribute has valid language tag",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/de46e4/",
+      "ruleType": "atomic",
+      "description": "This rule checks that a non-empty `lang` attribute of an element in the page has a language tag with a known primary language subtag.",
+      "successCriteria": [
+        "language-of-parts"
+      ],
+      "scNums": [
+        "3.1.2"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "CSS Styling",
+        "DOM Tree"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "e086e5",
+      "name": "Form field has non-empty accessible name",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/e086e5/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each form field element has a non-empty accessible name.",
+      "successCriteria": [
+        "name-role-value",
+        "info-and-relationships",
+        "label-in-name"
+      ],
+      "scNums": [
+        "1.3.1",
+        "2.5.3",
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "CSS styling",
+        "DOM Tree"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "e6952f",
+      "name": "Attribute is not duplicated",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/e6952f/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that HTML and SVG starting tags do not contain duplicated attributes.",
+      "successCriteria": [
+        "parsing"
+      ],
+      "scNums": [
+        "4.1.1"
+      ],
+      "inputAspects": [
+        "Source code"
+      ],
+      "status": "deprecated"
+    },
+    {
+      "id": "e7aa44",
+      "name": "Audio element content has text alternative",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/e7aa44/proposed/",
+      "ruleType": "composite",
+      "description": "This rule checks that `audio` elements have a text alternative available.",
+      "successCriteria": [
+        "audio-only-and-video-only-prerecorded"
+      ],
+      "scNums": [
+        "1.2.1"
+      ],
+      "inputAspects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "e88epe",
+      "name": "Image not in the accessibility tree is decorative",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/e88epe/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that visible `img`, `svg` and `canvas` elements that are ignored by assistive technologies are decorative.",
+      "successCriteria": [
+        "non-text-content"
+      ],
+      "scNums": [
+        "1.1.1"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "Accessibility tree",
+        "CSS Styling"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "eac66b",
+      "name": "Video element auditory content has accessible alternative",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/eac66b/proposed/",
+      "ruleType": "composite",
+      "description": "This rule checks that `video` elements have an alternative for information conveyed through audio.",
+      "successCriteria": [
+        "captions-prerecorded"
+      ],
+      "scNums": [
+        "1.2.2"
+      ],
+      "inputAspects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "ebe86a",
+      "name": "Focusable element has no keyboard trap via non-standard navigation",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/ebe86a/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks if it is possible to use non-standard keyboard navigation to navigate through content where focus is trapped when using standard ways of keyboard navigation.",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "ee13b5",
+      "name": "Video element visual-only content has transcript",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/ee13b5/proposed/",
+      "ruleType": "atomic",
+      "description": "Non-streaming `video` elements without audio must have all visual information available in a transcript.",
+      "successCriteria": [
+        "info-and-relationships",
+        "audio-only-and-video-only-prerecorded"
+      ],
+      "scNums": [
+        "1.2.1",
+        "1.3.1"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Audio output",
+        "Visual output",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "efbfc7",
+      "name": "Text content that changes automatically can be paused, stopped or hidden",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/efbfc7/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that for any text content that regularly changes automatically, there are instruments to pause, stop, or hide it or to control its changing frequency.",
+      "successCriteria": [
+        "pause-stop-hide"
+      ],
+      "scNums": [
+        "2.2.2"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "f196ce",
+      "name": "Video element visual content has description track",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/f196ce/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that description tracks that come with non-streaming `video` elements are descriptive.",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Audio output",
+        "Visual output",
+        "Language"
+      ],
+      "status": "deprecated"
+    },
+    {
+      "id": "f51b46",
+      "name": "Video element auditory content has captions",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/f51b46/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that captions are available for audio information in non-streaming `video` elements.",
+      "successCriteria": [
+        "audio-only-and-video-only-prerecorded"
+      ],
+      "scNums": [
+        "1.2.1"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Audio output",
+        "Visual output"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "fd26cf",
+      "name": "Video element visual-only content is media alternative for text",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/fd26cf/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks non-streaming silent `video` is a media alternative for text on the page.",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Audio output",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "fd3a94",
+      "name": "Links with identical accessible names and same context serve equivalent purpose",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/fd3a94/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that links with identical accessible names in the same context resolve to the same or equivalent resources.",
+      "successCriteria": [
+        "link-purpose-in-context",
+        "link-purpose-link-only"
+      ],
+      "scNums": [
+        "2.4.4",
+        "2.4.9"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "ff89c9",
+      "name": "ARIA required context role",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/ff89c9/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that an element with an explicit semantic role exists inside its required context.",
+      "successCriteria": [
+        "info-and-relationships"
+      ],
+      "scNums": [
+        "1.3.1"
+      ],
+      "inputAspects": [
+        "Accessibility tree",
+        "CSS styling",
+        "DOM Tree"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "ffbc54",
+      "name": "No keyboard shortcut uses only printable characters",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/ffbc54/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that if keyboard shortcuts are implemented using only printable characters, then there is a mechanism to disable the shortcut, or to remap the shortcut to use one or more non-printable character keys, or the shortcut for a user interface component is only available when that component has focus.",
+      "successCriteria": [
+        "character-key-shortcuts"
+      ],
+      "scNums": [
+        "2.1.4"
+      ],
+      "inputAspects": [
+        "DOM Tree"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "ffd0e9",
+      "name": "Heading has non-empty accessible name",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/ffd0e9/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each heading has a non-empty accessible name.",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "in6db8",
+      "name": "ARIA required ID references exist",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/in6db8/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that every ID reference required by WAI-ARIA exists",
+      "successCriteria": [
+        "info-and-relationships",
+        "name-role-value"
+      ],
+      "scNums": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "DOM Tree",
+        "CSS Styling"
+      ],
+      "status": "deprecated"
+    },
+    {
+      "id": "kb1m8s",
+      "name": "ARIA global properties not used where prohibited",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/kb1m8s/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that global WAI-ARIA properties are not on elements whose role prohibits them.",
+      "successCriteria": [
+        "info-and-relationships"
+      ],
+      "scNums": [
+        "1.3.1"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "CSS styling",
+        "DOM Tree"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "m6b1q3",
+      "name": "Menuitem has non-empty accessible name",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/m6b1q3/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each element with a `menuitem` role has a non-empty accessible name.",
+      "successCriteria": [
+        "name-role-value"
+      ],
+      "scNums": [
+        "4.1.2"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "CSS Styling",
+        "DOM Tree"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "off6ek",
+      "name": "HTML element language subtag matches language",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/off6ek/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the primary language subtag of an element matches its default language",
+      "successCriteria": [
+        "language-of-parts"
+      ],
+      "scNums": [
+        "3.1.2"
+      ],
+      "inputAspects": [
+        "DOM tree",
+        "Accessibility tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "oj04fd",
+      "name": "Element in sequential focus order has visible focus",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/oj04fd/",
+      "ruleType": "atomic",
+      "description": "This rule checks that each element in sequential focus order has some visible focus indication.",
+      "successCriteria": [
+        "focus-visible"
+      ],
+      "scNums": [
+        "2.4.7"
+      ],
+      "inputAspects": [
+        "CSS styling",
+        "DOM tree"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "qt1vmo",
+      "name": "Image accessible name is descriptive",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/qt1vmo/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the accessible names of images serve an equivalent purpose to the image.",
+      "successCriteria": [
+        "non-text-content"
+      ],
+      "scNums": [
+        "1.1.1"
+      ],
+      "inputAspects": [
+        "Accessibility Tree",
+        "DOM Tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "ucwvc8",
+      "name": "HTML page language subtag matches default language",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/ucwvc8/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that the primary language subtag of the page language matches the default language of the page",
+      "successCriteria": [
+        "language-of-page"
+      ],
+      "scNums": [
+        "3.1.1"
+      ],
+      "inputAspects": [
+        "DOM tree",
+        "Accessibility tree",
+        "CSS Styling",
+        "Language"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "ye5d6e",
+      "name": "Document has an instrument to move focus to non-repeated content",
+      "url": "https://www.w3.org/standards-guidelines/act/rules/ye5d6e/proposed/",
+      "ruleType": "atomic",
+      "description": "This rule checks that there is an instrument to move focus to non-repeated content in the page",
+      "successCriteria": [],
+      "scNums": [],
+      "inputAspects": [
+        "Accessibility Tree",
+        "CSS styling",
+        "DOM Tree",
+        "Language"
+      ],
+      "status": "proposed"
+    }
+  ]
+}
