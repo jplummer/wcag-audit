@@ -1,0 +1,43 @@
+# wcag-audit
+
+A repeatable WCAG 2.2 audit routine for web properties. Runs against a single public page now; whole-site crawling, VPAT generation, and cross-run statistics come later. Every verdict traces back to a W3C source: an ACT rule where one exists, a house procedure citing the Understanding doc where one doesn't.
+
+## How it works
+
+Three layers:
+
+1. **Registry** (`registry/`) — the W3C data. `fetch-sources.js` pulls the official machine-readable WCAG 2.2 criteria and ACT rules, normalizes them, and diffs on re-run so the registry stays current. `checks-map.json` assigns each of the 87 success criteria an evaluation method: `partial` (axe-core catches some failures but a clean result is never a pass) or `judgment` (manual procedure only). No criterion is treated as fully automatable — axe silence only means axe silence.
+2. **Capture** (`scripts/`) — deterministic evidence. `capture.js` loads the page in Playwright, runs axe-core, and writes an evidence bundle (DOM, screenshots at several widths and zooms, tab-order trace, page metadata). `run-audit.js` builds the run record and fills automated verdicts.
+3. **Judgment** (`.claude/skills/wcag-audit/`) — Claude evaluates the remaining criteria in groups (content, structure, keyboard, forms, visual, media, behavior) following the procedure named in the checks map, then `report.js` renders the markdown report.
+
+## Running an audit
+
+In a Claude Code session in this repo:
+
+```
+/wcag-audit https://example.com/
+```
+
+Or the pieces by hand:
+
+```
+node registry/fetch-sources.js          # refresh W3C data, report changes
+node scripts/run-audit.js <url>         # capture + automated verdicts
+node scripts/report.js <run-dir>        # render report from run.json
+```
+
+Run records accumulate in `data/<property-slug>/runs/<timestamp>/` — that history is the basis for later statistics and differential reporting.
+
+## Authoritative sources
+
+| Source | Role |
+|---|---|
+| [WCAG 2.2 machine-readable data](https://www.w3.org/WAI/WCAG22/wcag.json) | Criteria registry (87 SCs, all levels, with techniques) |
+| [ACT rules mapping](https://raw.githubusercontent.com/w3c/wcag-act-rules/main/wcag-mapping.json) | Formal test procedures (94 rules covering 39 SCs) |
+| [ACT Rules Format 1.1](https://www.w3.org/TR/act-rules-format/) | Shape of our house procedures for uncovered SCs |
+| [Understanding WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/) | Judgment guidance per criterion |
+| [Techniques for WCAG 2.2](https://www.w3.org/WAI/WCAG22/Techniques/) | Remedy citations in findings |
+| [ARIA APG](https://www.w3.org/WAI/ARIA/apg/) | Remedy patterns for interactive components |
+| [WCAG-EM](https://www.w3.org/TR/WCAG-EM/) | Methodology for the future whole-site phase |
+
+Design doc: [docs/2026-07-02-wcag-audit-design.md](docs/2026-07-02-wcag-audit-design.md), including what's deliberately out of scope for phase 1.
