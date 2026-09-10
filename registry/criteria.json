@@ -1,6 +1,6 @@
 {
   "source": "https://www.w3.org/WAI/WCAG22/wcag.json",
-  "fetchedAt": "2026-07-02T19:31:46.122Z",
+  "fetchedAt": "2026-09-10T01:57:12.122Z",
   "wcagVersion": "2.2",
   "criteria": [
     {
@@ -1523,7 +1523,7 @@
           },
           {
             "code": "G183",
-            "title": "Using a contrast ratio of 3:1 with surrounding text and providing additional visual cues on hover for links or controls where color alone is used to identify them",
+            "title": "Using a contrast ratio of at least 3:1 to distinguish inline text links from surrounding text",
             "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G183"
           },
           {
@@ -4946,6 +4946,11 @@
           }
         ],
         "advisory": [
+          {
+            "code": "G200",
+            "title": "Opening new windows and tabs from a link only when necessary",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G200"
+          },
           {
             "code": "G201",
             "title": "Giving users advanced warning when opening a new window",
