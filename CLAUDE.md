@@ -1,6 +1,6 @@
 # wcag-audit — agent instructions
 
-Read README.md first for the architecture. The design doc in docs/ is the contract; check it before changing schemas or scope.
+Read README.md first for the architecture, and docs/commands.md for how to run anything. The design docs in docs/ are the contract; check them before changing schemas or scope.
 
 ## Ground rules
 

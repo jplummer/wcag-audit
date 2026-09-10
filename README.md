@@ -26,6 +26,8 @@ node scripts/run-audit.js <url>         # capture + automated verdicts
 node scripts/report.js <run-dir>        # render report from run.json
 ```
 
+Every command, its flags, what it writes, and how to tell it worked: [docs/commands.md](docs/commands.md).
+
 Run records accumulate in `reports/<property-slug>/runs/<timestamp>/` — that history is the basis for later statistics and differential reporting. `reports/` is gitignored; it's local output, not checked-in source.
 
 The property slug comes from the hostname unless you pass `--property`. Two pages on one host share a property directory, which is usually what you want; pass `--property` when auditing a distinct property that happens to live on a shared host (the W3C demo pages under `w3.org`, for instance).
