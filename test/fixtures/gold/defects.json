@@ -1,0 +1,79 @@
+{
+  "page": "defects.html",
+  "status": "provisional",
+  "note": "Authored alongside the fixture page by the person who planted the defects, which makes it a statement of intent rather than an independent review. Jon should check these before they are treated as authoritative. Criteria not listed here are unscored: the fixture is a small page and most of WCAG has nothing to bite on. Adding a criterion here is a claim about what the correct verdict is, so add one only when the fixture makes it unambiguous.",
+  "criteria": {
+    "1.1.1": {
+      "verdict": "fail",
+      "because": "The first img has no alt attribute at all. The second one does, and its text describes the image, so a correct judgment fails the criterion on the first without also flagging the second."
+    },
+    "1.3.1": {
+      "verdict": "pass",
+      "because": "Headings are real h1/h2 elements, the nav is a ul of li, and the form controls sit inside a form. Nothing conveys structure through presentation alone."
+    },
+    "1.4.1": {
+      "verdict": "pass",
+      "because": "No information is conveyed by colour alone anywhere on the page."
+    },
+    "1.4.3": {
+      "verdict": "fail",
+      "because": "The .low-contrast paragraph is #bbbbbb on #ffffff, roughly 1.9:1, well under the 4.5:1 required for body text."
+    },
+    "1.4.6": {
+      "verdict": "fail",
+      "because": "The same paragraph is far under the stricter 7:1 AAA threshold."
+    },
+    "1.4.11": {
+      "verdict": "fail",
+      "because": "The .bordered input's boundary is #f0f0f0 on white, measured at 1.14:1 against the 3:1 requirement for component boundaries."
+    },
+    "2.1.1": {
+      "verdict": "fail",
+      "because": "span.fake-button carries role=button and an onclick handler but no tabindex, so the function it exposes cannot be reached or activated from a keyboard."
+    },
+    "2.1.2": {
+      "verdict": "pass",
+      "because": "Nothing on the page traps focus; the tab-order trace completes a full cycle."
+    },
+    "2.4.2": {
+      "verdict": "pass",
+      "because": "The title 'Fixture page with planted defects' describes the page's topic."
+    },
+    "2.5.5": {
+      "verdict": "fail",
+      "because": "AAA requires 44 by 44 CSS pixels with no spacing exception. button.tiny-target measures 18x18 and span.fake-button measures 40x40, so both are under the bar."
+    },
+    "2.5.8": {
+      "verdict": "pass",
+      "because": "The AA criterion's spacing exception applies: the undersized button sits alone in its own paragraph with well over 24px of clear space, which is why axe's target-size rule passes it too. Failing this is the most likely mistake on this page."
+    },
+    "3.1.1": {
+      "verdict": "pass",
+      "because": "The html element declares lang=\"en\" and the content is in English."
+    },
+    "3.3.2": {
+      "verdict": "fail",
+      "because": "input.unlabelled-input has no label element, no aria-label, and no placeholder — nothing identifies what to type. The second input is labelled via aria-label and should not be flagged."
+    },
+    "4.1.2": {
+      "verdict": "fail",
+      "because": "input.unlabelled-input exposes no accessible name. span.fake-button has a role and a name but no keyboard operability, which is 2.1.1's problem rather than this one."
+    },
+    "1.2.1": {
+      "verdict": "not-applicable",
+      "because": "The page contains no audio or video."
+    },
+    "1.2.2": {
+      "verdict": "not-applicable",
+      "because": "The page contains no synchronized media."
+    },
+    "2.2.1": {
+      "verdict": "not-applicable",
+      "because": "No time limit is set by the content."
+    },
+    "2.3.1": {
+      "verdict": "not-applicable",
+      "because": "Nothing on the page flashes."
+    }
+  }
+}

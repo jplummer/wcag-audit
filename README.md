@@ -56,7 +56,17 @@ npm run test:all        # all three
 
 `test:w3c` uses W3C's own before/after demo as an oracle. The same page is published twice, defective and remediated, by the people who wrote the guidelines. Our tool should find every planted defect in `before/` and none of them in `after/`. What remains on the remediated page is `color-contrast-enhanced` (AAA), `target-size` (a 2.2 criterion postdating the demo), and two axe best-practice rules mapped to no criterion. This is the one suite that can fail because someone else edited a page: check the page before the code.
 
-What none of this covers is the judgment pass, because it's an LLM. Scoring it needs gold-standard verdicts and an agreement measure that treats a false pass as worse than a false fail and an honest `needs-review` as neither.
+### Scoring the judgment pass
+
+The judgment pass is an LLM, so it can't be asserted on. It can be scored:
+
+```
+node scripts/eval-judgment.js <run-dir> test/fixtures/gold/defects.json
+```
+
+Gold-standard verdicts for a page live in `test/fixtures/gold/`, each with the reasoning behind it. The scorer keeps the error types apart, because they aren't equally bad. A false pass puts a conformance claim behind something broken, and it's the only outcome that exits non-zero. A false fail wastes remediation effort. A deferral — `needs-review` where the gold decided — is a miss but not a lie, and the skill explicitly prefers it to a wrong verdict, so the scorer doesn't punish it as one. Overreach is the opposite: deciding where the evidence doesn't support a decision.
+
+Two honest limits. The gold file for `defects.html` was written by whoever planted the defects, so it records intent rather than independent review; it's marked `provisional` until someone checks it. And a judgment pass run by a session that has read the gold file scores itself, which measures nothing. To date the scorer has only been run against the automated layer, where it agrees with gold on all four criteria axe decided.
 
 ## Authoritative sources
 
