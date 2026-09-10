@@ -1,6 +1,6 @@
 # wcag-audit
 
-A repeatable WCAG 2.2 audit routine for web properties. Runs against a single public page now; whole-site crawling, VPAT generation, and cross-run statistics come later. Every verdict traces back to a W3C source: an ACT rule where one exists, a house procedure citing the Understanding doc where one doesn't.
+A repeatable WCAG 2.2 audit routine for web properties. Runs against a single public page and produces both a findings report and a VPAT-shaped Accessibility Conformance Report; whole-site crawling and cross-run statistics come later. Every verdict traces back to a W3C source: an ACT rule where one exists, a house procedure citing the Understanding doc where one doesn't.
 
 ## How it works
 
@@ -88,6 +88,7 @@ Two honest limits. The gold file for `defects.html` was written by whoever plant
 | [Understanding WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/) | Judgment guidance per criterion |
 | [Techniques for WCAG 2.2](https://www.w3.org/WAI/WCAG22/Techniques/) | Remedy citations in findings |
 | [ARIA APG](https://www.w3.org/WAI/ARIA/apg/) | Remedy patterns for interactive components |
-| [WCAG-EM](https://www.w3.org/TR/WCAG-EM/) | Methodology for the future whole-site phase |
+| [WCAG-EM 2.0](https://www.w3.org/TR/WCAG-EM/) (W3C Group Note, 23 July 2026) | Methodology for the whole-site phase |
+| [VPAT 2.5Rev](https://www.itic.org/policy/accessibility/vpat) | Shape of the Accessibility Conformance Report |
 
-Design doc: [docs/2026-07-02-wcag-audit-design.md](docs/2026-07-02-wcag-audit-design.md), including what's deliberately out of scope for phase 1.
+Docs: [phase 1 design](docs/2026-07-02-wcag-audit-design.md) (including what's deliberately out of scope), [phase 2 whole-site design](docs/2026-09-08-phase-2-multipage-design.md), and [commands](docs/commands.md).
