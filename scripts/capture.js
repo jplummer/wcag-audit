@@ -24,6 +24,47 @@ const TEXT_SPACING_CSS = `
   p { margin-bottom: 2em !important; }
 `;
 
+// axe-core excludes two kinds of rules from a plain `.analyze()` call:
+// rules tagged 'experimental' or 'deprecated' (Audit._init sets
+// tagExclude = ['experimental', 'deprecated']), and five specific rules
+// shipped with `enabled: false` in their metadata regardless of tag
+// (color-contrast-enhanced, target-size, identical-links-same-purpose,
+// meta-refresh-no-exceptions, audio-caption — mostly AAA rules disabled
+// by default so they don't duplicate/conflict with their AA sibling).
+// This tool claims all three levels, so we enable the ones that map to
+// real WCAG 2.2 criteria. Passing `options.rules[id].enabled = true`
+// force-enables a rule regardless of tagExclude (axe checks per-rule
+// options before tag matching) without disturbing any other rule's
+// default state.
+const AAA_AND_DISABLED_BY_DEFAULT_RULES = {
+  'color-contrast-enhanced': { enabled: true }, // SC 1.4.6 Contrast (Enhanced), AAA
+  'identical-links-same-purpose': { enabled: true }, // SC 2.4.9 Link Purpose (Link Only), AAA
+  'meta-refresh-no-exceptions': { enabled: true }, // SC 2.2.4 Interruptions / 3.2.5 Change on Request, AAA
+  'target-size': { enabled: true }, // SC 2.5.8 Target Size (Minimum), AA — disabled by default upstream
+  // audio-caption deliberately NOT enabled: axe-core also tags it
+  // 'deprecated' (superseded by more specific caption rules).
+};
+
+// 'experimental' tagged rules axe ships enabled (enabled !== false in
+// metadata) but excludes from default runs via tagExclude. These map to
+// real criteria and are worth the coverage, but axe's own docs describe
+// experimental rules as less battle-tested / more prone to false
+// positives, so their results are marked distinctly below
+// (axeResults.experimentalRuleIds) rather than trusted at the same
+// confidence as stable rules.
+const EXPERIMENTAL_RULES = {
+  'css-orientation-lock': { enabled: true }, // SC 1.3.4 Orientation
+  'focus-order-semantics': { enabled: true }, // SC 2.4.3 Focus Order
+  'hidden-content': { enabled: true }, // informational, not itself an SC
+  'label-content-name-mismatch': { enabled: true }, // SC 2.5.3 Label in Name
+  'p-as-heading': { enabled: true }, // SC 1.3.1 Info and Relationships
+  'table-fake-caption': { enabled: true }, // SC 1.3.1 Info and Relationships
+  'td-has-header': { enabled: true }, // SC 1.3.1 Info and Relationships
+};
+
+const AXE_RULE_OPTIONS = { rules: { ...AAA_AND_DISABLED_BY_DEFAULT_RULES, ...EXPERIMENTAL_RULES } };
+const EXPERIMENTAL_RULE_IDS = Object.keys(EXPERIMENTAL_RULES);
+
 function log(message) {
   process.stdout.write(`${message}\n`);
 }
@@ -52,6 +93,137 @@ async function loadPage(page, url) {
     await page.waitForTimeout(FALLBACK_SETTLE_MS);
   }
   return { response, loadFallback };
+}
+
+async function installPageHelpers(page) {
+  // Shared browser-side helpers, installed once per page load and reused
+  // by captureTabOrder, capturePageMeta, and capturePointerTargets so the
+  // selector/contrast logic exists in exactly one place. Nothing here
+  // survives a navigation — call again after any page.goto.
+  await page.evaluate(() => {
+    const cssEscape = (value) => (window.CSS && CSS.escape
+      ? CSS.escape(value)
+      : value.replace(/[^a-zA-Z0-9_-]/g, '\\$&'));
+
+    // Class/id-based selector for one node, no positional (nth-*)
+    // component — used as a building block for both selector fields
+    // below, not emitted directly (a bare class selector isn't reliably
+    // unique; see uniqueSelector/fingerprintSelector).
+    const classSelector = (node) => {
+      if (node.id) return `#${cssEscape(node.id)}`;
+      const tag = node.tagName.toLowerCase();
+      const classes = Array.from(node.classList || [])
+        .filter(Boolean)
+        .map((c) => `.${cssEscape(c)}`)
+        .join('');
+      return classes ? `${tag}${classes}` : tag;
+    };
+
+    // A selector guaranteed to resolve to exactly this node on this
+    // page: walks up to the nearest id'd ancestor (or the document
+    // root), building an :nth-child chain at each level. Verified by
+    // run-audit-time tooling to resolve to exactly one element — do not
+    // replace with a class-only selector, which can collide (two navs
+    // with the same link classes, etc).
+    const uniqueSelector = (node) => {
+      const parts = [];
+      let el = node;
+      while (el && el.nodeType === 1) {
+        if (el.id) {
+          parts.unshift(`#${cssEscape(el.id)}`);
+          break;
+        }
+        const parent = el.parentElement;
+        if (!parent) {
+          parts.unshift(el.tagName.toLowerCase());
+          break;
+        }
+        const siblings = Array.from(parent.children);
+        const idx = siblings.indexOf(el) + 1;
+        parts.unshift(`${el.tagName.toLowerCase()}:nth-child(${idx})`);
+        el = parent;
+      }
+      return parts.join(' > ');
+    };
+
+    // A normalized, class/id-based selector with no nth-child — the
+    // fingerprint half of the pair. Deliberately NOT guaranteed unique
+    // on a single page: two instances of the same component (e.g. two
+    // plain <a> nav links) are meant to produce the same fingerprint so
+    // a later cross-page phase can cluster them as one fix. Pairs the
+    // element with its parent's class selector for a little more
+    // specificity than the bare tag, mirroring the
+    // `nav.site-menu>a.dropdown-toggle` shape from the design doc.
+    const fingerprintSelector = (node) => {
+      const self = classSelector(node);
+      const parent = node.parentElement;
+      if (!parent) return self;
+      return `${classSelector(parent)} > ${self}`;
+    };
+
+    // --- contrast math (WCAG relative luminance / contrast ratio) ---
+
+    const parseColor = (str) => {
+      if (!str) return null;
+      const m = str.match(/rgba?\(([^)]+)\)/);
+      if (!m) return null;
+      const parts = m[1].split(',').map((s) => parseFloat(s.trim()));
+      if (parts.length < 3 || parts.some((n) => Number.isNaN(n))) return null;
+      return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+    };
+
+    const relLuminance = (c) => {
+      const chan = (v) => {
+        const cs = v / 255;
+        return cs <= 0.03928 ? cs / 12.92 : ((cs + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * chan(c.r) + 0.7152 * chan(c.g) + 0.0722 * chan(c.b);
+    };
+
+    const contrastRatio = (c1, c2) => {
+      const l1 = relLuminance(c1);
+      const l2 = relLuminance(c2);
+      const lighter = Math.max(l1, l2);
+      const darker = Math.min(l1, l2);
+      return (lighter + 0.05) / (darker + 0.05);
+    };
+
+    // Alpha-composite a (possibly translucent) foreground color over an
+    // opaque background color.
+    const compositeOver = (fg, bg) => ({
+      r: fg.a * fg.r + (1 - fg.a) * bg.r,
+      g: fg.a * fg.g + (1 - fg.a) * bg.g,
+      b: fg.a * fg.b + (1 - fg.a) * bg.b,
+    });
+
+    // Walk up from node's parent looking for the first ancestor with an
+    // opaque background color. This is an approximation — it doesn't
+    // account for background images/gradients, so callers get
+    // `assumed: true` when no explicit opaque background was found
+    // (defaults to white) and should treat the resulting ratio as a
+    // lower-confidence estimate, not a precise measurement.
+    const effectiveBackground = (node) => {
+      let el = node.parentElement;
+      while (el) {
+        const bg = parseColor(getComputedStyle(el).backgroundColor);
+        if (bg && bg.a > 0.99) return { color: bg, assumed: false };
+        el = el.parentElement;
+      }
+      return { color: { r: 255, g: 255, b: 255, a: 1 }, assumed: true };
+    };
+
+    window.__wcagHelpers = {
+      cssEscape,
+      classSelector,
+      uniqueSelector,
+      fingerprintSelector,
+      parseColor,
+      relLuminance,
+      contrastRatio,
+      compositeOver,
+      effectiveBackground,
+    };
+  });
 }
 
 async function captureTabOrder(page) {
@@ -100,23 +272,7 @@ async function captureTabOrder(page) {
         const lastFocusIn = trace.lastFocusIn;
         trace.lastFocusIn = null;
 
-        const cssEscape = (value) => (window.CSS && CSS.escape ? CSS.escape(value) : value.replace(/[^a-zA-Z0-9_-]/g, '\\$&'));
-
-        const selectorFor = (node) => {
-          if (node.id) return `#${cssEscape(node.id)}`;
-          const tag = node.tagName.toLowerCase();
-          const classes = Array.from(node.classList || [])
-            .filter(Boolean)
-            .map((c) => `.${cssEscape(c)}`)
-            .join('');
-          if (classes) return `${tag}${classes}`;
-          // Last resort: tag + :nth-of-type among siblings of same tag.
-          const parent = node.parentElement;
-          if (!parent) return tag;
-          const siblings = Array.from(parent.children).filter((n) => n.tagName === node.tagName);
-          const idx = siblings.indexOf(node) + 1;
-          return `${tag}:nth-of-type(${idx})`;
-        };
+        const { uniqueSelector, fingerprintSelector } = window.__wcagHelpers;
 
         const accessibleName = (node) => {
           const ariaLabel = node.getAttribute('aria-label');
@@ -150,7 +306,8 @@ async function captureTabOrder(page) {
         const describe = (node) => {
           const rect = node.getBoundingClientRect();
           return {
-            selector: selectorFor(node),
+            selector: uniqueSelector(node),
+            fingerprintSelector: fingerprintSelector(node),
             tag: node.tagName.toLowerCase(),
             role: node.getAttribute('role'),
             name: accessibleName(node),
@@ -177,7 +334,9 @@ async function captureTabOrder(page) {
             trace.els.push(lastFocusIn);
             return {
               kind: 'focusLost',
-              step: { ...describe(lastFocusIn), focusVisible: null, obscured: false, focusLost: true },
+              step: {
+                ...describe(lastFocusIn), focusVisible: null, obscured: false, focusIndicatorContrast: null, focusLost: true,
+              },
             };
           }
           // No new element reached: either there are no focusables at
@@ -224,9 +383,30 @@ async function captureTabOrder(page) {
         const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
         const obscured = !(hit === el || el.contains(hit) || (hit && hit.contains(el)));
 
+        // focusIndicatorContrast (SC 1.4.11 non-text contrast, applied
+        // to the focus indicator itself): only measured when the
+        // visible mechanism is an outline — box-shadow-based indicators
+        // can layer multiple colors and aren't reliably parseable from
+        // computed style, so those stay null and need a human look.
+        let focusIndicatorContrast = null;
+        const outlineWidthPx = parseFloat(focusedSnapshot.outlineWidth) || 0;
+        if (focusVisible && focusedSnapshot.outlineStyle !== 'none' && outlineWidthPx > 0) {
+          const { parseColor, effectiveBackground, compositeOver, contrastRatio } = window.__wcagHelpers;
+          const outlineColor = parseColor(focusedSnapshot.outlineColor);
+          if (outlineColor && outlineColor.a > 0) {
+            const bg = effectiveBackground(el);
+            const composited = compositeOver(outlineColor, bg.color);
+            focusIndicatorContrast = {
+              mechanism: 'outline',
+              ratio: Math.round(contrastRatio(composited, bg.color) * 100) / 100,
+              backgroundAssumed: bg.assumed,
+            };
+          }
+        }
+
         return {
           kind: 'step',
-          step: { ...describe(el), focusVisible, obscured },
+          step: { ...describe(el), focusVisible, obscured, focusIndicatorContrast },
         };
       });
     } catch (err) {
@@ -273,22 +453,7 @@ async function captureTabOrder(page) {
 
 async function capturePageMeta(page, axeVersion, loadFallback) {
   const meta = await page.evaluate(() => {
-    const cssEscape = (value) => (window.CSS && CSS.escape ? CSS.escape(value) : value.replace(/[^a-zA-Z0-9_-]/g, '\\$&'));
-
-    const selectorFor = (node) => {
-      if (node.id) return `#${cssEscape(node.id)}`;
-      const tag = node.tagName.toLowerCase();
-      const classes = Array.from(node.classList || [])
-        .filter(Boolean)
-        .map((c) => `.${cssEscape(c)}`)
-        .join('');
-      if (classes) return `${tag}${classes}`;
-      const parent = node.parentElement;
-      if (!parent) return tag;
-      const siblings = Array.from(parent.children).filter((n) => n.tagName === node.tagName);
-      const idx = siblings.indexOf(node) + 1;
-      return `${tag}:nth-of-type(${idx})`;
-    };
+    const { uniqueSelector: selectorFor } = window.__wcagHelpers;
 
     const accessibleName = (node) => {
       const ariaLabel = node.getAttribute('aria-label');
@@ -378,6 +543,79 @@ async function capturePageMeta(page, axeVersion, loadFallback) {
   };
 }
 
+// Pointer-target inventory (SC 2.5.5, 2.5.8, and a slice of 1.4.11):
+// the tab-order trace only walks keyboard-focusable elements, but
+// target size and component-boundary contrast apply to any pointer
+// target, focusable or not (a large fraction of touch/click targets —
+// custom checkboxes, non-focusable clickable divs with role=button,
+// etc — never appear in a tab trace at all). This is a broader,
+// focus-independent sweep over common interactive selectors with
+// bounding boxes and, where a visible border exists, a measured
+// border-vs-background contrast ratio (see effectiveBackground's
+// caveats in installPageHelpers — it's an approximation, not exact).
+async function capturePointerTargets(page) {
+  return page.evaluate(() => {
+    const {
+      uniqueSelector, fingerprintSelector, parseColor, effectiveBackground, compositeOver, contrastRatio,
+    } = window.__wcagHelpers;
+
+    const SELECTOR = [
+      'a[href]', 'button', 'input:not([type="hidden"])', 'select', 'textarea', 'summary', 'label',
+      '[role="button"]', '[role="link"]', '[role="checkbox"]', '[role="radio"]', '[role="switch"]',
+      '[role="tab"]', '[role="menuitem"]', '[onclick]', '[tabindex]:not([tabindex="-1"])',
+    ].join(', ');
+
+    const seen = new Set();
+    const targets = [];
+
+    document.querySelectorAll(SELECTOR).forEach((node) => {
+      if (seen.has(node)) return;
+      seen.add(node);
+
+      const cs = getComputedStyle(node);
+      if (cs.visibility === 'hidden' || cs.display === 'none') return;
+      const rect = node.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      // Component-boundary contrast (SC 1.4.11): only the top border is
+      // measured (most controls use a uniform border on all sides;
+      // measuring one side keeps this simple and is noted as such).
+      let border = null;
+      const borderWidth = parseFloat(cs.borderTopWidth) || 0;
+      if (borderWidth > 0 && cs.borderTopStyle !== 'none') {
+        const borderColor = parseColor(cs.borderTopColor);
+        if (borderColor && borderColor.a > 0) {
+          const bg = effectiveBackground(node);
+          const composited = compositeOver(borderColor, bg.color);
+          border = {
+            widthPx: Math.round(borderWidth * 10) / 10,
+            color: cs.borderTopColor,
+            contrastRatio: Math.round(contrastRatio(composited, bg.color) * 100) / 100,
+            backgroundAssumed: bg.assumed,
+          };
+        }
+      }
+
+      targets.push({
+        selector: uniqueSelector(node),
+        fingerprintSelector: fingerprintSelector(node),
+        tag: node.tagName.toLowerCase(),
+        role: node.getAttribute('role'),
+        tabbable: node.tabIndex >= 0,
+        boundingBox: {
+          x: Math.round(rect.x),
+          y: Math.round(rect.y),
+          width: Math.round(rect.width),
+          height: Math.round(rect.height),
+        },
+        border,
+      });
+    });
+
+    return targets;
+  });
+}
+
 async function main() {
   const [, , url, outputDir] = process.argv;
   if (!url || !outputDir) {
@@ -407,8 +645,17 @@ async function main() {
     // where a longer settle already ran).
     await page.waitForTimeout(SETTLE_MS);
 
-    // 1. axe-core results — default rules, no WCAG tag restriction.
-    const axeResults = await new AxeBuilder({ page }).analyze();
+    // Install the shared selector/contrast helpers used by the tab-order
+    // trace, page-meta capture, and pointer-target inventory below.
+    await installPageHelpers(page);
+
+    // 1. axe-core results — default rules, no WCAG tag restriction, plus
+    // the AAA/disabled-by-default and experimental rules enabled above
+    // (see AXE_RULE_OPTIONS). experimentalRuleIds is attached so
+    // downstream consumers (run-audit.js, the judgment pass) can tell
+    // those results apart and not over-trust them.
+    const axeResults = await new AxeBuilder({ page }).options(AXE_RULE_OPTIONS).analyze();
+    axeResults.experimentalRuleIds = EXPERIMENTAL_RULE_IDS;
     writeJson(outputDir, 'axe.json', axeResults);
 
     // 2. rendered DOM
@@ -471,6 +718,12 @@ async function main() {
     const pageMeta = await capturePageMeta(page, axeResults.testEngine ? axeResults.testEngine.version : null, loadFallback);
     writeJson(outputDir, 'page-meta.json', pageMeta);
 
+    // 10. pointer-target inventory (SC 2.5.5, 2.5.8, part of 1.4.11) —
+    // broader than the tab-order trace: covers any pointer target,
+    // not just keyboard-focusable ones.
+    const pointerTargets = await capturePointerTargets(page);
+    writeJson(outputDir, 'pointer-targets.json', { url: page.url(), targets: pointerTargets });
+
     // Console summary
     const violations = axeResults.violations ? axeResults.violations.length : 0;
     const passes = axeResults.passes ? axeResults.passes.length : 0;
@@ -480,6 +733,7 @@ async function main() {
     log(`tab stops: ${tabOrder.steps.length} (cycled=${tabOrder.cycled}, capped=${tabOrder.capped}, focusLost=${tabOrder.focusLost})`);
     log(`headings: ${pageMeta.headings.length}`);
     log(`landmarks: ${pageMeta.landmarks.length}`);
+    log(`pointer targets: ${pointerTargets.length}`);
   } finally {
     await browser.close();
   }

@@ -19,6 +19,7 @@
     "screenshot-320w.png",
     "screenshot-zoom200.png",
     "screenshot-textspacing.png",
+    "pointer-targets.json",
     "tab-order.json",
     "page-meta.json"
   ],
@@ -439,7 +440,7 @@
         "axe.json",
         "screenshot-full.png"
       ],
-      "hint": "Same procedure as 1.4.3 at the stricter 7:1 (4.5:1 large text) thresholds, using axe's enhanced rule."
+      "hint": "Same procedure as 1.4.3 at the stricter 7:1 (4.5:1 large text) thresholds, using axe's enhanced rule. capture.js now force-enables color-contrast-enhanced (axe ships it disabled by default so it doesn't duplicate color-contrast's AA findings) — check axe.json violations/incomplete for this rule id directly; a clean result plus no incomplete entries is a real pass."
     },
     "1.4.7": {
       "handle": "Low or No Background Audio",
@@ -529,9 +530,10 @@
       },
       "evidence": [
         "screenshot-full.png",
-        "tab-order.json"
+        "tab-order.json",
+        "pointer-targets.json"
       ],
-      "hint": "Check form control borders, button boundaries, focus indicators, toggle states, and chart elements in the screenshots for the 3:1 ratio; verdict needs-review where the ratio can't be read precisely."
+      "hint": "Two of the three sub-checks are now measured, not eyeballed: (1) component boundaries — pointer-targets.json's `border` field gives a computed contrastRatio (border color vs. effective adjacent background) for every pointer target with a visible border; treat entries with backgroundAssumed:true as lower-confidence (no opaque ancestor background was found, so white was assumed). (2) focus indicators — tab-order.json's `focusIndicatorContrast` field gives the same measurement for outline-based indicators only (mechanism:'outline'); box-shadow-based indicators still need a look at screenshot-full.png, since layered shadow colors aren't reliably parseable from computed style. Neither capture measures meaningful graphics (icons, charts, non-text content that conveys information) — that sub-check still needs a human or a screenshot-based judgment call; say so explicitly in the verdict note rather than guessing. Toggle *states* (checked vs. unchecked contrast) also aren't captured — static DOM only shows one state."
     },
     "1.4.12": {
       "handle": "Text Spacing",
@@ -595,7 +597,7 @@
       "hint": "Cross-check the tab-order trace against interactive elements in the DOM: everything clickable must be reachable and operable by keyboard. Watch for click handlers on divs/spans without tabindex and keyboard handlers.",
       "house": {
         "applicability": "All functionality of the page (links, controls, widgets).",
-        "expectation": "Every function is operable through a keyboard interface: reachable in tab order, retains focus, and activatable with Enter/Space."
+        "expectation": "Every function is operable through a keyboard interface without requiring specific timings for individual keystrokes: reachable in tab order, retains focus, and activatable with Enter/Space. Functions whose underlying purpose requires path-dependent input (freehand drawing, signature capture) are excepted at this level."
       }
     },
     "2.1.2": {
@@ -621,9 +623,7 @@
         "scrollable-region-focusable"
       ],
       "procedureRefs": [
-        "act:0ssw9k",
-        "act:akn7bn",
-        "house:keyboard-operable"
+        "house:keyboard-operable-no-exception"
       ],
       "evidence": [
         "tab-order.json",
@@ -631,8 +631,8 @@
       ],
       "hint": "Same as 2.1.1 with no exception for functions requiring path-dependent input (e.g., freehand drawing must still be keyboard-operable).",
       "house": {
-        "applicability": "All functionality of the page (links, controls, widgets).",
-        "expectation": "Every function is operable through a keyboard interface: reachable in tab order, retains focus, and activatable with Enter/Space."
+        "applicability": "All functionality of the page (links, controls, widgets), including any function excepted under 2.1.1 for requiring path-dependent input.",
+        "expectation": "Every function is operable through a keyboard interface without requiring specific timings for individual keystrokes, with no exception for path-dependent input: a freehand drawing or signature control must offer a keyboard-operable equivalent, not merely a pointer one."
       }
     },
     "2.1.4": {
@@ -1013,7 +1013,7 @@
         "tab-order.json",
         "screenshot-desktop.png"
       ],
-      "hint": "The tab-order trace records element visibility at focus time; sticky headers/footers plus scroll behavior are the usual culprits. No fixed overlays → pass."
+      "hint": "The tab-order trace records element visibility at focus time (the `obscured` field per step, computed by hit-testing the element's center against elementFromPoint after native scroll-into-view). If every step has obscured:false, that's a real pass — don't default to needs-review just because sticky/fixed content exists on the page. If a step shows obscured:true, check screenshot-desktop.png to confirm the overlap is real: known false-positive sources are lazy-loaded iframes/embeds that haven't rendered yet (empty box at capture time can register as 'not matching hit-test') and elements positioned under native browser UI rather than author content (out of scope for this SC). Only defer to needs-review when the screenshot itself can't settle which of those it is."
     },
     "2.4.12": {
       "handle": "Focus Not Obscured (Enhanced)",
@@ -1032,7 +1032,7 @@
         "tab-order.json",
         "screenshot-desktop.png"
       ],
-      "hint": "Stricter 2.4.11: even partial obscuring fails."
+      "hint": "Stricter 2.4.11: even partial obscuring fails. Same tab-order.json `obscured` field and the same iframe/lazy-load caveat as 2.4.11 — but here obscured:true always means fail (no partial-overlap exception), so confirm the screenshot before calling it a rendering artifact rather than a real fail."
     },
     "2.4.13": {
       "handle": "Focus Appearance",
@@ -1135,9 +1135,9 @@
       },
       "evidence": [
         "screenshot-full.png",
-        "tab-order.json"
+        "pointer-targets.json"
       ],
-      "hint": "Judge small controls (icon buttons, close buttons) against the 44px bar using the trace's element geometry when available."
+      "hint": "pointer-targets.json is a focus-independent inventory of every pointer target on the page (links, buttons, form controls, role=button/checkbox/radio/etc, [onclick]) with a measured boundingBox — broader than tab-order.json, which only covers keyboard-focusable elements and misses non-focusable clickable targets. Compare each target's boundingBox width/height against the 44px bar (apply the applicability exceptions: skip inline text links and targets with an equivalent 44px control elsewhere on the page). For the spacing exception, compare a target's boundingBox against its neighbors' in pointer-targets.json — targets under 44px can still pass if a 44px circle centered on it doesn't intersect any adjacent target's own circle; do this by hand from the coordinates, there's no automated spacing calculator here. axe's target-size rule (now enabled, see 2.5.8) handles the 24px AA case but not this 44px AAA bar, so this stays judgment-only."
     },
     "2.5.6": {
       "handle": "Concurrent Input Mechanisms",
@@ -1192,9 +1192,10 @@
       },
       "evidence": [
         "axe.json",
-        "screenshot-full.png"
+        "screenshot-full.png",
+        "pointer-targets.json"
       ],
-      "hint": "Axe's target-size rule measures most cases; judgment covers its incompletes and the exception analysis."
+      "hint": "capture.js now force-enables axe's target-size rule (axe ships it disabled by default, alongside target-offset which it depends on) — check axe.json violations/incomplete for rule id 'target-size' directly; it already applies the spacing exception via target-offset. Use pointer-targets.json's boundingBox data for the applicability exceptions axe can't judge (inline text links, essential presentations, user-agent-default-sized controls) and for anything axe marks incomplete."
     },
     "3.1.1": {
       "handle": "Language of Page",

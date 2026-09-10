@@ -17,7 +17,7 @@ Usage: `/wcag-audit <url> [--groups content,structure,...] [--levels A,AA]`
 node scripts/run-audit.js <url> [--property <slug>] [--groups all] [--levels A,AA,AAA]
 ```
 
-This captures the evidence bundle and writes `reports/<property>/runs/<timestamp>/run.json` with one entry per criterion. Automated (axe) failures are already recorded as `fail` with findings. Note the run directory it prints; everything below happens there.
+This captures the evidence bundle and writes `reports/<property>/runs/<timestamp>/run.json` with one entry per criterion. Automated (axe) failures are already recorded as `fail` with findings; findings sourced from an axe `experimental`-tagged rule (see `evidence/axe.json`'s `experimentalRuleIds` list) are automatically downgraded to `confidence: medium` with a note, since axe itself documents those rules as more prone to false positives — treat them as a strong hint, not a settled fail. Note the run directory it prints; everything below happens there.
 
 If the script errors, stop and show the user the error — do not improvise a capture.
 
@@ -31,7 +31,7 @@ Read `run.json`. Criteria with verdict `pending-judgment` are yours. Work group 
 | structure | dom.html, page-meta.json, screenshot-full.png |
 | keyboard | tab-order.json, screenshot-full.png |
 | forms | dom.html, screenshot-full.png |
-| visual | screenshot-full.png, screenshot-320w.png, screenshot-zoom200.png, screenshot-textspacing.png, axe.json (incomplete entries) |
+| visual | screenshot-full.png, screenshot-320w.png, screenshot-zoom200.png, screenshot-textspacing.png, axe.json (incomplete entries), pointer-targets.json (target size, component-boundary contrast), tab-order.json (focus-indicator contrast) |
 | media | dom.html |
 | behavior | dom.html, screenshot-full.png |
 
