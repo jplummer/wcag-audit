@@ -44,7 +44,19 @@ Verdict assignment covers each branch of `buildCriterionEntry` against canned ax
 
 Report rendering is a golden-file comparison against `test/golden/report-all-verdicts.md`, rendered from a fixture run record that exercises all six verdicts. After an intentional wording change, regenerate it with the command in the header of `test/report-render.test.js` and read the diff before committing.
 
-What this suite does not cover: capture (it drives a real browser), and the judgment pass (it's an LLM). Both need their own approach — a local fixture-page corpus for the first, a scored eval against gold-standard verdicts for the second.
+Two slower suites run on demand rather than in that loop.
+
+```
+npm run test:capture    # ~15s, drives a browser against local fixture pages
+npm run test:w3c        # ~15s, needs the network
+npm run test:all        # all three
+```
+
+`test:capture` serves three fixture pages from loopback — one with planted defects, one clean control, one deliberately blank — and runs the real capture against them. It checks the things a browser is needed to check: that every emitted selector resolves to exactly one element, that sibling links distinguished only by position get distinct selectors, that the pointer-target inventory sees a `span[role=button]` the tab walk cannot, that measured border contrast catches a near-white boundary on white, and that screenshots actually rendered. That last one compares distinct byte values in the decompressed PNG against the blank control, because a blank white page also writes a valid, non-empty file.
+
+`test:w3c` uses W3C's own before/after demo as an oracle. The same page is published twice, defective and remediated, by the people who wrote the guidelines. Our tool should find every planted defect in `before/` and none of them in `after/`. What remains on the remediated page is `color-contrast-enhanced` (AAA), `target-size` (a 2.2 criterion postdating the demo), and two axe best-practice rules mapped to no criterion. This is the one suite that can fail because someone else edited a page: check the page before the code.
+
+What none of this covers is the judgment pass, because it's an LLM. Scoring it needs gold-standard verdicts and an agreement measure that treats a false pass as worse than a false fail and an honest `needs-review` as neither.
 
 ## Authoritative sources
 

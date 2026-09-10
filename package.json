@@ -7,7 +7,10 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "node --test 'test/*.test.js'"
+    "test": "node --test 'test/*.test.js'",
+    "test:capture": "node --test --test-timeout=180000 'test/integration/capture.test.js'",
+    "test:w3c": "node --test --test-timeout=300000 'test/integration/w3c-demo.test.js'",
+    "test:all": "npm test && npm run test:capture && npm run test:w3c"
   },
   "keywords": [],
   "author": "",

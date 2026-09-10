@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture page with planted defects</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; background: #fff; color: #222; }
+  .low-contrast { color: #bbbbbb; background: #ffffff; }
+  .tiny-target { width: 18px; height: 18px; padding: 0; font-size: 9px; }
+  .roomy-target { width: 48px; height: 48px; }
+  .fake-button { display: inline-block; width: 40px; height: 40px; background: #06c; color: #fff;
+                 text-align: center; line-height: 40px; cursor: pointer; }
+  .bordered { border: 1px solid #f0f0f0; background: #ffffff; padding: 4px; }
+  nav ul { list-style: none; padding: 0; }
+  nav li { display: inline-block; margin-right: 1rem; }
+</style>
+</head>
+<body>
+
+<h1>Planted defects</h1>
+
+<!-- DEFECT: image with no alt attribute (axe image-alt, SC 1.1.1) -->
+<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="60" height="60">
+
+<!-- CONTROL: image with a real alt -->
+<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+     width="60" height="60" alt="A one-pixel placeholder, described for the test">
+
+<!-- DEFECT: text below the 4.5:1 contrast threshold (axe color-contrast, SC 1.4.3) -->
+<p class="low-contrast">This grey-on-white paragraph is well under 4.5:1.</p>
+
+<!--
+  Sibling links distinguished only by position: no classes, no ids, same
+  tag, same parent. This is the shape that broke selector generation —
+  a tag:nth-of-type(n) fallback collides here.
+-->
+<nav>
+  <ul>
+    <li><a href="/one.html">One</a></li>
+    <li><a href="/two.html">Two</a></li>
+    <li><a href="/three.html">Three</a></li>
+  </ul>
+</nav>
+
+<!-- DEFECT: target under the 24px minimum (axe target-size, SC 2.5.8) -->
+<p><button class="tiny-target" type="button">x</button></p>
+
+<!-- CONTROL: comfortably above both the 24px and 44px bars -->
+<p><button class="roomy-target" type="button">OK</button></p>
+
+<!--
+  A pointer target that is NOT keyboard focusable: invisible to a
+  tab-order walk, so only a focus-independent inventory finds it.
+-->
+<p><span class="fake-button" role="button" onclick="void 0">Go</span></p>
+
+<!-- DEFECT: input with no associated label (axe label, SC 3.3.2 / 4.1.2) -->
+<form action="/search" method="get">
+  <input type="text" name="q" class="unlabelled-input">
+  <button type="submit" class="search-submit">Search</button>
+</form>
+
+<!-- A bordered control whose border barely differs from its background (SC 1.4.11) -->
+<p><input type="text" class="bordered" name="faint" aria-label="Faintly bordered field"></p>
+
+</body>
+</html>
