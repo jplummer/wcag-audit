@@ -16,9 +16,14 @@ const axeCore = require('axe-core');
 const ROOT_DIR = path.join(__dirname, '..');
 const ALL_LEVELS = ['A', 'AA', 'AAA'];
 
+// AuditError carries an operator-facing message. fail() throws rather
+// than calling process.exit so the pure functions below can be unit
+// tested; the CLI entry point at the bottom catches it, prints the
+// message, and exits 1 — same behaviour an operator saw before.
+class AuditError extends Error {}
+
 function fail(message) {
-  process.stderr.write(`${message}\n`);
-  process.exit(1);
+  throw new AuditError(message);
 }
 
 function loadJson(filePath) {
@@ -63,6 +68,9 @@ function slugForUrl(url) {
   } catch (err) {
     fail(`Invalid URL: ${url}`);
   }
+  // Hostname only: two different pages on the same host share a
+  // property directory, and the same page reached via a different host
+  // spelling does not. Pass --property to override.
   return hostname.toLowerCase().replace(/\./g, '-');
 }
 
@@ -156,7 +164,9 @@ function normalizeSelector(selector) {
 // --- verdict assignment -----------------------------------------------------
 
 function buildCriterionEntry(criterion, checksMapEntry, ctx) {
-  const { levels, groups, violationsByRule, incompleteByRule, ruleProcedureLookup } = ctx;
+  const {
+    levels, groups, violationsByRule, incompleteByRule, ruleProcedureLookup, experimentalRuleIds,
+  } = ctx;
 
   const entry = {
     num: criterion.num,
@@ -196,8 +206,20 @@ function buildCriterionEntry(criterion, checksMapEntry, ctx) {
 
   if (matchingViolations.length > 0) {
     entry.verdict = 'fail';
-    entry.confidence = 'high';
     entry.procedure = procedureForRule(ruleProcedureLookup, matchingViolations[0].id);
+
+    // axe-core's own 'experimental' tag flags rules it considers less
+    // battle-tested / more prone to false positives (see capture.js's
+    // EXPERIMENTAL_RULES comment). Findings sourced only from those
+    // rules are marked medium confidence rather than high, so the
+    // report doesn't silently over-trust them.
+    const usesExperimentalRule = matchingViolations.some(
+      (v) => (experimentalRuleIds || []).includes(v.id),
+    );
+    entry.confidence = usesExperimentalRule ? 'medium' : 'high';
+    if (usesExperimentalRule) {
+      entry.notes = 'Includes findings from an axe experimental rule (higher false-positive rate per axe-core); verify by hand.';
+    }
 
     matchingViolations.forEach((violation) => {
       const procedure = procedureForRule(ruleProcedureLookup, violation.id);
@@ -348,6 +370,7 @@ function main() {
       violationsByRule,
       incompleteByRule,
       ruleProcedureLookup,
+      experimentalRuleIds: axeJson.experimentalRuleIds,
     });
   });
 
@@ -375,4 +398,31 @@ function main() {
   printSummary(runDir, run);
 }
 
-main();
+// --- exports / CLI entry ----------------------------------------------------
+
+module.exports = {
+  AuditError,
+  buildCriterionEntry,
+  attachIncomplete,
+  buildRuleProcedureLookup,
+  procedureForRule,
+  makeTimestamps,
+  normalizeSelector,
+  parseArgs,
+  resolveGroups,
+  resolveLevels,
+  slugForUrl,
+  targetToSelector,
+};
+
+if (require.main === module) {
+  try {
+    main();
+  } catch (err) {
+    if (err instanceof AuditError) {
+      process.stderr.write(`${err.message}\n`);
+      process.exit(1);
+    }
+    throw err;
+  }
+}

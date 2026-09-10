@@ -13,6 +13,7 @@ Read README.md first for the architecture. The design doc in docs/ is the contra
 
 ## Verification
 
+- `npm test` first — it's offline and takes under a second. Registry drift, verdict assignment, and report rendering are all covered there, so a red suite tells you what broke before you spend a minute on a capture run. Never edit a test to make it green without establishing that the old assertion was actually wrong.
 - Registry: criteria.json has 87 criteria; act-rules.json has 94 rules (37 approved). Re-run reports "no changes" when clean.
 - Capture: evidence bundle complete and non-empty; open a screenshot to confirm rendering.
 - Audit: on https://www.w3.org/WAI/demos/bad/ the automated verdicts must show failures matching axe's own report.

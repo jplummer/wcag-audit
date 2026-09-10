@@ -28,6 +28,24 @@ node scripts/report.js <run-dir>        # render report from run.json
 
 Run records accumulate in `reports/<property-slug>/runs/<timestamp>/` — that history is the basis for later statistics and differential reporting. `reports/` is gitignored; it's local output, not checked-in source.
 
+The property slug comes from the hostname unless you pass `--property`. Two pages on one host share a property directory, which is usually what you want; pass `--property` when auditing a distinct property that happens to live on a shared host (the W3C demo pages under `w3.org`, for instance).
+
+## Testing
+
+```
+npm test
+```
+
+Offline and fast: no network, no browser, no new dependencies (`node:test` and `node:assert` are built in). Three things are covered.
+
+Registry invariants check that the W3C data and the hand-maintained checks map haven't drifted apart — 87 criteria, 94 ACT rules, every procedure ref resolving, every axe rule id real, every evidence file declared. A failure here means running `node registry/fetch-sources.js`, reading what changed, and updating `checks-map.json` to match.
+
+Verdict assignment covers each branch of `buildCriterionEntry` against canned axe results, including the rule that gives the tool its credibility: a clean axe result becomes `pending-judgment`, never `pass`.
+
+Report rendering is a golden-file comparison against `test/golden/report-all-verdicts.md`, rendered from a fixture run record that exercises all six verdicts. After an intentional wording change, regenerate it with the command in the header of `test/report-render.test.js` and read the diff before committing.
+
+What this suite does not cover: capture (it drives a real browser), and the judgment pass (it's an LLM). Both need their own approach — a local fixture-page corpus for the first, a scored eval against gold-standard verdicts for the second.
+
 ## Authoritative sources
 
 | Source | Role |

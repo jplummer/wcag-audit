@@ -1,13 +1,13 @@
 {
   "name": "wcag-audit",
   "version": "1.0.0",
-  "description": "",
+  "description": "Repeatable WCAG 2.2 audit routine: automated axe checks plus a judgment pass over every success criterion.",
   "main": "index.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test 'test/*.test.js'"
   },
   "keywords": [],
   "author": "",

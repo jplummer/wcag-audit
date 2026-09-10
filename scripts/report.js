@@ -20,9 +20,14 @@ const VERDICT_ORDER = [
   'not-checked',
 ];
 
+// ReportError carries an operator-facing message. fail() throws rather
+// than calling process.exit so renderReport and its helpers can be unit
+// tested; the CLI entry point at the bottom catches it, prints the
+// message, and exits 1 — same behaviour an operator saw before.
+class ReportError extends Error {}
+
 function fail(message) {
-  process.stderr.write(`${message}\n`);
-  process.exit(1);
+  throw new ReportError(message);
 }
 
 function loadRun(runDir) {
@@ -92,12 +97,19 @@ function renderSummary(run, counts) {
 
   const totalFindings = run.criteria.reduce((sum, c) => sum + (c.findings ? c.findings.length : 0), 0);
   const criteriaWithFindings = run.criteria.filter((c) => c.findings && c.findings.length > 0).length;
-  lines.push(`${totalFindings} findings across ${criteriaWithFindings} criteria.`);
+  lines.push(
+    `${totalFindings} ${totalFindings === 1 ? 'finding' : 'findings'} across `
+    + `${criteriaWithFindings} ${criteriaWithFindings === 1 ? 'criterion' : 'criteria'}.`,
+  );
 
   const pendingCount = counts['pending-judgment'] || 0;
   if (pendingCount > 0) {
     lines.push('');
-    lines.push(`⚠ ${pendingCount} criteria await judgment evaluation — this report is incomplete.`);
+    lines.push(
+      pendingCount === 1
+        ? '⚠ 1 criterion awaits judgment evaluation — this report is incomplete.'
+        : `⚠ ${pendingCount} criteria await judgment evaluation — this report is incomplete.`,
+    );
   }
 
   return lines.join('\n');
@@ -202,16 +214,9 @@ function renderRunDetails(run) {
 
 // --- main -----------------------------------------------------------------
 
-function main(argv) {
-  const runDir = argv[2];
-  if (!runDir) {
-    fail('report.js: missing required <run-dir> argument\nUsage: node scripts/report.js <run-dir>');
-  }
-  if (!fs.existsSync(runDir) || !fs.statSync(runDir).isDirectory()) {
-    fail(`report.js: run dir does not exist: ${runDir}`);
-  }
-
-  const run = loadRun(runDir);
+// renderReport is the whole report as a string: pure, no filesystem, so
+// it can be golden-file tested against a canned run record.
+function renderReport(run) {
   validateVerdicts(run);
 
   const counts = countByVerdict(run.criteria);
@@ -241,12 +246,26 @@ function main(argv) {
     renderRunDetails(run),
   ].filter(Boolean);
 
-  const report = `${sections.join('\n\n')}\n`;
+  return `${sections.join('\n\n')}\n`;
+}
+
+function main(argv) {
+  const runDir = argv[2];
+  if (!runDir) {
+    fail('report.js: missing required <run-dir> argument\nUsage: node scripts/report.js <run-dir>');
+  }
+  if (!fs.existsSync(runDir) || !fs.statSync(runDir).isDirectory()) {
+    fail(`report.js: run dir does not exist: ${runDir}`);
+  }
+
+  const run = loadRun(runDir);
+  const report = renderReport(run);
 
   const reportPath = path.join(runDir, 'report.md');
   fs.writeFileSync(reportPath, report, 'utf8');
 
   process.stdout.write(`${reportPath}\n`);
+  const counts = countByVerdict(run.criteria);
   const countLine = VERDICT_ORDER
     .filter((v) => counts[v])
     .map((v) => `${v}: ${counts[v]}`)
@@ -254,4 +273,26 @@ function main(argv) {
   process.stdout.write(`${countLine}\n`);
 }
 
-main(process.argv);
+// --- exports / CLI entry ----------------------------------------------------
+
+module.exports = {
+  ReportError,
+  VERDICT_ORDER,
+  countByVerdict,
+  linkTextFor,
+  renderRefs,
+  renderReport,
+  validateVerdicts,
+};
+
+if (require.main === module) {
+  try {
+    main(process.argv);
+  } catch (err) {
+    if (err instanceof ReportError) {
+      process.stderr.write(`${err.message}\n`);
+      process.exit(1);
+    }
+    throw err;
+  }
+}

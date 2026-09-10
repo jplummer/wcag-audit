@@ -1,0 +1,172 @@
+{
+  "property": "fixture-property",
+  "url": "https://fixture.example/page.html",
+  "requestedUrl": "https://fixture.example/page.html",
+  "timestamp": "2026-09-08T17:53:07",
+  "wcagVersion": "2.2",
+  "levels": ["A", "AA", "AAA"],
+  "judgmentGroupsRun": ["content", "structure", "visual"],
+  "toolVersions": {
+    "axe-core": "4.12.1",
+    "playwright": "1.61.1",
+    "registryDate": "2026-07-02T00:00:00Z",
+    "checksMapAxeVersion": "4.12.1"
+  },
+  "evidenceDir": "evidence",
+  "unmappedAxeViolations": [
+    {
+      "axeRule": "landmark-one-main",
+      "help": "Document should have one main landmark",
+      "nodes": 1
+    }
+  ],
+  "criteria": [
+    {
+      "num": "1.1.1",
+      "handle": "Non-text Content",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "content",
+      "verdict": "fail",
+      "procedure": "act:23a2a8",
+      "confidence": "high",
+      "notes": null,
+      "findings": [
+        {
+          "description": "Images must have alternative text: Element does not have an alt attribute",
+          "selector": "img.logo",
+          "fingerprint": "act:23a2a8|img.logo",
+          "evidence": "evidence/axe.json",
+          "remedy": "Images must have alternative text",
+          "remedyRefs": [
+            "https://www.w3.org/WAI/WCAG22/Techniques/html/H37"
+          ],
+          "axeRule": "image-alt"
+        }
+      ],
+      "axeIncomplete": []
+    },
+    {
+      "num": "1.3.1",
+      "handle": "Info and Relationships",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "structure",
+      "verdict": "fail",
+      "procedure": "axe:p-as-heading",
+      "confidence": "medium",
+      "notes": "Includes findings from an axe experimental rule (higher false-positive rate per axe-core); verify by hand.",
+      "findings": [
+        {
+          "description": "Bold text should not be used instead of headings",
+          "selector": "div.intro > p > b",
+          "fingerprint": "axe:p-as-heading|div.intro > p > b",
+          "evidence": "evidence/axe.json",
+          "remedy": "Use a heading element instead of bold text",
+          "remedyRefs": [
+            "https://www.w3.org/WAI/WCAG22/Techniques/html/H42"
+          ],
+          "axeRule": "p-as-heading"
+        }
+      ],
+      "axeIncomplete": []
+    },
+    {
+      "num": "1.4.11",
+      "handle": "Non-text Contrast",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "visual",
+      "verdict": "needs-review",
+      "procedure": "house:non-text-contrast",
+      "confidence": null,
+      "notes": "Component boundaries and outline-based focus indicators measured and adequate. A human must check the box-shadow focus indicator on .card-link, which computed style cannot resolve.",
+      "findings": [],
+      "axeIncomplete": []
+    },
+    {
+      "num": "2.4.2",
+      "handle": "Page Titled",
+      "level": "A",
+      "method": "judgment",
+      "judgmentGroup": "content",
+      "verdict": "pass",
+      "procedure": "act:c4a8a4",
+      "confidence": "high",
+      "notes": null,
+      "findings": [],
+      "axeIncomplete": []
+    },
+    {
+      "num": "1.4.3",
+      "handle": "Contrast (Minimum)",
+      "level": "AA",
+      "method": "partial",
+      "judgmentGroup": "visual",
+      "verdict": "pass",
+      "procedure": "act:afw4f7",
+      "confidence": "medium",
+      "notes": null,
+      "findings": [],
+      "axeIncomplete": [
+        {
+          "axeRule": "color-contrast",
+          "description": "Elements must meet minimum contrast ratio thresholds",
+          "selector": "p.tagline"
+        }
+      ]
+    },
+    {
+      "num": "1.2.4",
+      "handle": "Captions (Live)",
+      "level": "AA",
+      "method": "judgment",
+      "judgmentGroup": "media",
+      "verdict": "not-applicable",
+      "procedure": "house:captions-live",
+      "confidence": "high",
+      "notes": "No live streaming media on the page.",
+      "findings": [],
+      "axeIncomplete": []
+    },
+    {
+      "num": "4.1.1",
+      "handle": "Parsing (Obsolete and removed)",
+      "level": "",
+      "method": "obsolete",
+      "judgmentGroup": null,
+      "verdict": "not-applicable",
+      "procedure": null,
+      "confidence": null,
+      "notes": "Removed from WCAG 2.2; always satisfied per W3C.",
+      "findings": [],
+      "axeIncomplete": []
+    },
+    {
+      "num": "2.1.1",
+      "handle": "Keyboard",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "keyboard",
+      "verdict": "not-checked",
+      "procedure": null,
+      "confidence": null,
+      "notes": "judgment group 'keyboard' not run",
+      "findings": [],
+      "axeIncomplete": []
+    },
+    {
+      "num": "3.3.1",
+      "handle": "Error Identification",
+      "level": "A",
+      "method": "partial",
+      "judgmentGroup": "forms",
+      "verdict": "pending-judgment",
+      "procedure": null,
+      "confidence": null,
+      "notes": null,
+      "findings": [],
+      "axeIncomplete": []
+    }
+  ]
+}
