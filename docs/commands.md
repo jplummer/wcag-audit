@@ -76,6 +76,36 @@ Reads `run.json` from the run directory and writes `report.md` next to it, then 
 
 A report rendered before the judgment pass finishes says so, in a line naming how many criteria are still waiting.
 
+## Producing an Accessibility Conformance Report
+
+```
+node scripts/acr.js <run-dir>
+node scripts/acr.js <run-dir> --meta acr-meta.json --out ~/Desktop/citylights-acr.md
+```
+
+Renders the run record as an ACR in the shape of VPAT 2.5Rev, WCAG edition: report information, evaluation methods, scope, the terms table, and the three success-criteria tables at Levels A, AA, and AAA. Writes `acr.md` into the run directory unless `--out` says otherwise — worth using, since `reports/` is gitignored and a demo artifact usually wants to live somewhere else.
+
+`--meta <file>` supplies the fields a run record doesn't know. All optional:
+
+```json
+{
+  "productName": "CityLights Portal",
+  "productVersion": "3.1",
+  "productDescription": "A municipal information portal.",
+  "contact": "access@example.com",
+  "reportDate": "2026-09-08",
+  "notes": "Evaluated against the pre-remediation build."
+}
+```
+
+Verdicts map onto VPAT terms directly: pass to Supports, fail to Does Not Support, not-applicable to Not Applicable. Two things are worth knowing before anyone reads the output as a conformance claim.
+
+Anything the audit couldn't settle — `needs-review`, `pending-judgment`, `not-checked` — is marked **Not Evaluated**, which is not one of VPAT's four terms. The document says so in its own terms table. The alternative would be recording a conclusion the evidence doesn't support, which is the one thing an ACR must never do. Any report containing one is titled DRAFT, carries a banner saying it is not a conformance claim, lists every unevaluated criterion with the specific reason, and exits 1. A complete report exits 0. That exit code is the thing to check in a script.
+
+**Partially Supports is never used.** A run record identifies which criteria failed but not which instances of a criterion conformed, so a failure becomes Does Not Support. That overstates severity in some cases. Understating it would be the worse error, so the report explains the choice rather than hiding it.
+
+One more limit, stated in the document itself: this is a single-page audit, so it cannot support a product-level conformance claim. That needs WCAG-EM sampling across a representative page set, which is phase 2. Run the generator against the W3C demo audit and the gap list makes the case on its own — four of its five unevaluated criteria are cross-page ones no single page can settle.
+
 ## Scoring a judgment pass
 
 ```

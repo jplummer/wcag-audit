@@ -26,6 +26,14 @@ node scripts/run-audit.js <url>         # capture + automated verdicts
 node scripts/report.js <run-dir>        # render report from run.json
 ```
 
+To turn a completed run into an Accessibility Conformance Report in VPAT 2.5Rev shape:
+
+```
+node scripts/acr.js <run-dir>
+```
+
+Criteria the audit couldn't settle are marked Not Evaluated rather than given a conformance term they haven't earned, and any report containing one is labelled a draft and exits non-zero. A single-page audit can't support a product-level claim, and the report says so.
+
 Every command, its flags, what it writes, and how to tell it worked: [docs/commands.md](docs/commands.md).
 
 Run records accumulate in `reports/<property-slug>/runs/<timestamp>/` — that history is the basis for later statistics and differential reporting. `reports/` is gitignored; it's local output, not checked-in source.
