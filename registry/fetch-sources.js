@@ -14,6 +14,18 @@ const path = require('path');
 const CRITERIA_SOURCE_URL = 'https://www.w3.org/WAI/WCAG22/wcag.json';
 const ACT_RULES_SOURCE_URL = 'https://raw.githubusercontent.com/w3c/wcag-act-rules/main/wcag-mapping.json';
 
+// Both sources are W3C documents under the W3C Document License, which
+// lets software carry portions of a specification as long as each copy
+// links the original and includes W3C's copyright notice. The notice is
+// written into each output file so it travels with the data.
+const W3C_LICENSE_URL = 'https://www.w3.org/copyright/document-license-2023/';
+const CRITERIA_NOTICE =
+  'Copyright © 2020-2024 World Wide Web Consortium. This software or document includes material copied from or derived from Web Content Accessibility Guidelines (WCAG) 2.2, W3C Recommendation, https://www.w3.org/TR/WCAG22/.';
+// The ACT rules are revised continuously and carry no fixed publication
+// year, so the notice uses the year the copy was fetched.
+const actRulesNotice = (fetchedAt) =>
+  `Copyright © ${fetchedAt.slice(0, 4)} World Wide Web Consortium. This software or document includes material copied from or derived from the ACT Rules for WCAG, https://www.w3.org/WAI/standards-guidelines/act/rules/.`;
+
 const REGISTRY_DIR = path.join(__dirname);
 const CRITERIA_OUTPUT_PATH = path.join(REGISTRY_DIR, 'criteria.json');
 const ACT_RULES_OUTPUT_PATH = path.join(REGISTRY_DIR, 'act-rules.json');
@@ -295,12 +307,16 @@ const main = async () => {
   const criteriaOutput = {
     source: CRITERIA_SOURCE_URL,
     fetchedAt,
+    license: W3C_LICENSE_URL,
+    notice: CRITERIA_NOTICE,
     wcagVersion: '2.2',
     criteria,
   };
   const actRulesOutput = {
     source: ACT_RULES_SOURCE_URL,
     fetchedAt,
+    license: W3C_LICENSE_URL,
+    notice: '',
     rules,
   };
 
@@ -327,6 +343,9 @@ const main = async () => {
   } else {
     console.log(`act-rules.json: first run, writing ${rules.length} rules`);
   }
+
+  // Set after the fetchedAt decision above so an unchanged file stays byte-stable.
+  actRulesOutput.notice = actRulesNotice(actRulesOutput.fetchedAt);
 
   fs.writeFileSync(CRITERIA_OUTPUT_PATH, `${JSON.stringify(criteriaOutput, null, 2)}\n`);
   fs.writeFileSync(ACT_RULES_OUTPUT_PATH, `${JSON.stringify(actRulesOutput, null, 2)}\n`);

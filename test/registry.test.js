@@ -24,6 +24,18 @@ test('criteria.json holds all 87 WCAG 2.2 success criteria', () => {
   assert.equal(criteriaDoc.wcagVersion, '2.2');
 });
 
+test('both W3C-derived files carry the W3C copyright notice', () => {
+  // The W3C Document License allows portions of a specification in
+  // software only when each copy links the original and includes the
+  // notice. fetch-sources.js writes both; a file without them is out of
+  // compliance.
+  [criteriaDoc, actRulesDoc].forEach((doc) => {
+    assert.match(doc.license || '', /^https:\/\/www\.w3\.org\/copyright\/document-license/);
+    assert.match(doc.notice || '', /^Copyright © \d{4}(-\d{4})? World Wide Web Consortium\./);
+    assert.match(doc.notice || '', /copied from or derived from .+https:\/\/www\.w3\.org\//);
+  });
+});
+
 test('criterion numbers are unique', () => {
   const nums = criteriaDoc.criteria.map((c) => c.num);
   assert.equal(new Set(nums).size, nums.length);

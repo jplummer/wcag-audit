@@ -1,6 +1,8 @@
 {
   "source": "https://www.w3.org/WAI/WCAG22/wcag.json",
   "fetchedAt": "2026-09-10T01:57:12.122Z",
+  "license": "https://www.w3.org/copyright/document-license-2023/",
+  "notice": "Copyright © 2020-2024 World Wide Web Consortium. This software or document includes material copied from or derived from Web Content Accessibility Guidelines (WCAG) 2.2, W3C Recommendation, https://www.w3.org/TR/WCAG22/.",
   "wcagVersion": "2.2",
   "criteria": [
     {

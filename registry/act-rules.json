@@ -1,6 +1,8 @@
 {
   "source": "https://raw.githubusercontent.com/w3c/wcag-act-rules/main/wcag-mapping.json",
   "fetchedAt": "2026-07-02T19:31:46.122Z",
+  "license": "https://www.w3.org/copyright/document-license-2023/",
+  "notice": "Copyright © 2026 World Wide Web Consortium. This software or document includes material copied from or derived from the ACT Rules for WCAG, https://www.w3.org/WAI/standards-guidelines/act/rules/.",
   "rules": [
     {
       "id": "047fe0",

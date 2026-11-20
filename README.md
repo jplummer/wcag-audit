@@ -92,3 +92,14 @@ Two honest limits. The gold file for `defects.html` was written by whoever plant
 | [VPAT 2.5Rev](https://www.itic.org/policy/accessibility/vpat) | Shape of the Accessibility Conformance Report |
 
 Docs: [phase 1 design](docs/2026-07-02-wcag-audit-design.md) (including what's deliberately out of scope), [phase 2 whole-site design](docs/2026-09-08-phase-2-multipage-design.md), and [commands](docs/commands.md).
+
+## License
+
+The code is ISC – see [LICENSE](LICENSE).
+
+`registry/criteria.json` and `registry/act-rules.json` hold material copied from W3C documents, which stays under the [W3C Document License](https://www.w3.org/copyright/document-license-2023/). Each file carries its own copy of the notice:
+
+- Copyright © 2020-2024 World Wide Web Consortium. This software includes material copied from or derived from [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/), W3C Recommendation.
+- Copyright © 2026 World Wide Web Consortium. This software includes material copied from or derived from the [ACT Rules for WCAG](https://www.w3.org/WAI/standards-guidelines/act/rules/).
+
+W3C does not endorse this project.
