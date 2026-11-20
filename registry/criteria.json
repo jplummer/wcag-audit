@@ -1,6 +1,6 @@
 {
   "source": "https://www.w3.org/WAI/WCAG22/wcag.json",
-  "fetchedAt": "2026-09-10T01:57:12.122Z",
+  "fetchedAt": "2026-11-20T23:19:26.735Z",
   "license": "https://www.w3.org/copyright/document-license-2023/",
   "notice": "Copyright © 2020-2024 World Wide Web Consortium. This software or document includes material copied from or derived from Web Content Accessibility Guidelines (WCAG) 2.2, W3C Recommendation, https://www.w3.org/TR/WCAG22/.",
   "wcagVersion": "2.2",
@@ -338,7 +338,7 @@
           },
           {
             "code": "F13",
-            "title": "Failure of Success Criterion 1.1.1 and 1.4.1 due to having a text alternative that does not include information that is conveyed by color differences in the image",
+            "title": "Failure of Success Criteria 1.1.1, 1.3.3, and 1.4.1 due to having a chart that conveys information by color, instructions that only refer to color, and a text alternative that does not include information that is conveyed by color differences in the image",
             "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F13"
           },
           {
@@ -1353,6 +1353,11 @@
         "advisory": [],
         "failure": [
           {
+            "code": "F13",
+            "title": "Failure of Success Criteria 1.1.1, 1.3.3, and 1.4.1 due to having a chart that conveys information by color, instructions that only refer to color, and a text alternative that does not include information that is conveyed by color differences in the image",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F13"
+          },
+          {
             "code": "F14",
             "title": "Failure of Success Criterion 1.3.3 due to identifying content only by its shape or location",
             "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F14"
@@ -1554,7 +1559,7 @@
         "failure": [
           {
             "code": "F13",
-            "title": "Failure of Success Criterion 1.1.1 and 1.4.1 due to having a text alternative that does not include information that is conveyed by color differences in the image",
+            "title": "Failure of Success Criteria 1.1.1, 1.3.3, and 1.4.1 due to having a chart that conveys information by color, instructions that only refer to color, and a text alternative that does not include information that is conveyed by color differences in the image",
             "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F13"
           },
           {
@@ -2482,11 +2487,6 @@
           },
           {
             "code": null,
-            "title": "ARIA: Using role=\"tooltip\" (Potential future technique)",
-            "url": null
-          },
-          {
-            "code": null,
             "title": "CSS: Using hover and focus pseudo classes (Potential future technique)",
             "url": null
           }
@@ -2499,9 +2499,9 @@
             "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F95"
           },
           {
-            "code": null,
-            "title": "Failure to make content dismissible without moving pointer hover or keyboard focus (Potential future technique)",
-            "url": null
+            "code": "F114",
+            "title": "Failure of Success Criterion 1.4.13 Content on hover or focus when content cannot be dismissed without moving the pointer or the keyboard focus",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F114"
           },
           {
             "code": null,
@@ -5057,11 +5057,6 @@
             "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G83"
           },
           {
-            "code": "ARIA21",
-            "title": "Using aria-invalid to Indicate An Error Field",
-            "url": "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21"
-          },
-          {
             "code": "SCR18",
             "title": "Providing client-side validation and alert",
             "url": "https://www.w3.org/WAI/WCAG22/Techniques/client-side-script/SCR18"
@@ -5080,16 +5075,6 @@
             "code": "ARIA18",
             "title": "Using aria-alertdialog to Identify Errors",
             "url": "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA18"
-          },
-          {
-            "code": "ARIA19",
-            "title": "Using ARIA role=alert or Live Regions to Identify Errors",
-            "url": "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA19"
-          },
-          {
-            "code": "ARIA21",
-            "title": "Using aria-invalid to Indicate An Error Field",
-            "url": "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21"
           },
           {
             "code": "G84",
@@ -5127,11 +5112,6 @@
             "code": "G199",
             "title": "Providing success feedback when data is submitted successfully",
             "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G199"
-          },
-          {
-            "code": "ARIA2",
-            "title": "Identifying a required field with the aria-required property",
-            "url": "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA2"
           }
         ],
         "failure": []
