@@ -13,7 +13,7 @@
     "test:all": "npm test && npm run test:capture && npm run test:w3c"
   },
   "keywords": [],
-  "author": "",
+  "author": "Jon Plummer",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
