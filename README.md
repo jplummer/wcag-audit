@@ -91,7 +91,7 @@ Two honest limits. The gold file for `defects.html` was written by whoever plant
 | [WCAG-EM 2.0](https://www.w3.org/TR/WCAG-EM/) (W3C Group Note, 23 July 2026) | Methodology for the whole-site phase |
 | [VPAT 2.5Rev](https://www.itic.org/policy/accessibility/vpat) | Shape of the Accessibility Conformance Report |
 
-Docs: [phase 1 design](docs/2026-07-02-wcag-audit-design.md) (including what's deliberately out of scope), [phase 2 whole-site design](docs/2026-09-08-phase-2-multipage-design.md), and [commands](docs/commands.md).
+Docs: [plan](plan.md) (where things stand and what's next), [phase 1 design](docs/2026-07-02-wcag-audit-design.md) (including what's deliberately out of scope), [phase 2 whole-site design](docs/2026-09-08-phase-2-multipage-design.md), and [commands](docs/commands.md).
 
 ## License
 
